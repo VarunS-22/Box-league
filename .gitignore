@@ -38,3 +38,6 @@
 
 # The example env file IS committed (documentation); real .env files stay out.
 !/.env.example
+
+# Local toolchain pins (mise)
+mise.local.toml

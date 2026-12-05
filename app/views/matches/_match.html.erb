@@ -15,6 +15,11 @@
 
         <% if allowed_to?(:update?, match, with: MatchPolicy) %>
           <%= render "shared/ui/edit", url: edit_match_path(match), label: t(".edit_action") %>
+          <%= link_to t(".reschedule"), reschedule_match_path(match), class: "btn", data: {variant: "outline"} %>
+        <% end %>
+        <% if match.may_submit_score?(current_account) && allowed_to?(:update?, match, with: MatchPolicy) %>
+          <%= button_to t(".events.submit_score"), submit_score_match_path(match),
+            method: :patch, class: "btn" %>
         <% end %>
         <% if match.may_confirm_score? && allowed_to?(:confirm_score?, match, with: MatchPolicy) %>
           <%= button_to t(".events.confirm_score"), confirm_score_match_path(match),
@@ -73,7 +78,7 @@
       </div>
       <div>
         <dt><%= Match.human_attribute_name(:scheduled_at) %></dt>
-        <dd class="whitespace-pre-wrap"><%= (match.scheduled_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+        <dd class="whitespace-pre-wrap"><%= (match.scheduled_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :match) } %></dd>
       </div>
       <div>
         <dt><%= Match.human_attribute_name(:status) %></dt>

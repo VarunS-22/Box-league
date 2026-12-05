@@ -1,0 +1,10 @@
+<% content_for :title, t("standings.show.heading") %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header><%= render "shared/ui/page_heading", title: t("standings.show.heading"), hide_in_native: true %></header>
+    <section>
+      <%= render "shared/ui/empty_state", title: t(".none") %>
+    </section>
+  </article>
+</section>

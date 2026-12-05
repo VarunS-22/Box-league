@@ -1,58 +1,55 @@
 <%# locals: (match:, cancel_to:) %>
+<%
+  score_fields = Match::GAMES.flat_map { |game| %i[one two].map { |side| Match.score_attribute(game, side) } }
+  card = match.squash_score_card
+  state, detail = card.status
+  status_title = case state
+  when :over then t(".live.over", winner: match.winner.name, score: match.games_won.values.sort.reverse.join("–"))
+  when :problem then detail.last
+  else t(".live.next_game", game: detail)
+  end
+%>
 <%= form_with model: match,
   html: {novalidate: true},
-  class: "space-y-6" do |form| %>
+  class: "space-y-6",
+  data: {
+    controller: "score",
+    score_best_of_value: match.best_of,
+    score_player_one_value: match.player_one.name,
+    score_player_two_value: match.player_two.name,
+    score_messages_value: t(".live").to_json
+  } do |form| %>
   <%= render "shared/ui/form_errors", errors: match.errors,
-    field_ids: {scheduled_at: form.field_id(:scheduled_at), game_1_player_one: form.field_id(:game_1_player_one), game_1_player_two: form.field_id(:game_1_player_two), game_2_player_one: form.field_id(:game_2_player_one), game_2_player_two: form.field_id(:game_2_player_two), game_3_player_one: form.field_id(:game_3_player_one), game_3_player_two: form.field_id(:game_3_player_two), game_4_player_one: form.field_id(:game_4_player_one), game_4_player_two: form.field_id(:game_4_player_two), game_5_player_one: form.field_id(:game_5_player_one), game_5_player_two: form.field_id(:game_5_player_two)},
+    field_ids: score_fields.index_with { |attribute| form.field_id(attribute) },
     title: t(".errors"), id: form.field_id(:errors) %>
 
-  <%= render "shared/ui/field", form:, attribute: :scheduled_at do |aria| %>
-    <%= form.label :scheduled_at, class: "label" %>
-    <%= form.datetime_local_field :scheduled_at, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_1_player_one do |aria| %>
-    <%= form.label :game_1_player_one, class: "label" %>
-    <%= form.number_field :game_1_player_one, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_1_player_two do |aria| %>
-    <%= form.label :game_1_player_two, class: "label" %>
-    <%= form.number_field :game_1_player_two, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_2_player_one do |aria| %>
-    <%= form.label :game_2_player_one, class: "label" %>
-    <%= form.number_field :game_2_player_one, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_2_player_two do |aria| %>
-    <%= form.label :game_2_player_two, class: "label" %>
-    <%= form.number_field :game_2_player_two, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_3_player_one do |aria| %>
-    <%= form.label :game_3_player_one, class: "label" %>
-    <%= form.number_field :game_3_player_one, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_3_player_two do |aria| %>
-    <%= form.label :game_3_player_two, class: "label" %>
-    <%= form.number_field :game_3_player_two, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_4_player_one do |aria| %>
-    <%= form.label :game_4_player_one, class: "label" %>
-    <%= form.number_field :game_4_player_one, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_4_player_two do |aria| %>
-    <%= form.label :game_4_player_two, class: "label" %>
-    <%= form.number_field :game_4_player_two, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_5_player_one do |aria| %>
-    <%= form.label :game_5_player_one, class: "label" %>
-    <%= form.number_field :game_5_player_one, step: 1, class: "input w-full", aria: %>
-  <% end %>
-  <%= render "shared/ui/field", form:, attribute: :game_5_player_two do |aria| %>
-    <%= form.label :game_5_player_two, class: "label" %>
-    <%= form.number_field :game_5_player_two, step: 1, class: "input w-full", aria: %>
+  <p class="text-sm text-muted-foreground"><%= t(".rules", best_of: match.best_of, games: match.games_to_win) %></p>
+
+  <div class="score-grid" role="group" aria-label="<%= t(".scores") %>">
+    <span></span>
+    <strong><%= match.player_one.name %></strong>
+    <strong><%= match.player_two.name %></strong>
+    <% Match::GAMES.each do |game| %>
+      <% next if game > match.best_of %>
+      <span class="label"><%= t(".game", game:) %></span>
+      <% %i[one two].each do |side| %>
+        <% attribute = Match.score_attribute(game, side) %>
+        <% player = (side == :one) ? match.player_one : match.player_two %>
+        <%= form.number_field attribute, step: 1, min: 0, inputmode: "numeric", class: "input",
+          aria: {label: t(".game_points", game:, player: player.name), invalid: (true if match.errors[attribute].any?)},
+          data: {score_target: "input", game:, side:} %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= tag.div class: "alert", role: "status", aria: {live: "polite"}, data: {score_target: "status", variant: ("destructive" if state == :problem)} do %>
+    <h2 data-score-target="statusTitle"><%= status_title %></h2>
   <% end %>
 
   <div class="form-actions">
-    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= form.button t(".submit_score"), name: "submit_score", value: "1", class: "btn", data: {size: "lg", score_target: "submit"} %>
+    <%= form.button t(".save"), class: "btn", data: {variant: "outline", size: "lg"} %>
     <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
   </div>
+  <p class="text-sm text-muted-foreground"><%= t(".after_submit", opponent: match.opponent_of(current_account).name) %></p>
 <% end %>

@@ -29,10 +29,13 @@ Rails.application.routes.draw do
   resources :availabilities, only: %i[index show new create edit update destroy]
   resources :matches, only: %i[index show edit update] do
     member do
+      get :reschedule
+      patch :submit_score
       patch :confirm_score
       patch :reject_score
       patch :cancel
     end
   end
+  resource :standings, only: %i[show]
   resource :account, only: %i[show edit update]
 end

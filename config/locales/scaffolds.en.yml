@@ -141,6 +141,9 @@ en:
   boxes:
     show:
       title: "%{descriptor}"
+      standings: Standings
+      join: Join this box
+      leave: Leave box
       collections:
         empty: No %{collection} yet.
         view_more: View more…
@@ -183,9 +186,12 @@ en:
         empty: Nothing in %{collection} yet
         undo: Remove Box player
   availabilities:
+    booked:
+      one: A new match was booked from your free times. See Matches.
+      other: "%{count} new matches were booked from your free times. See Matches."
     index:
-      title: Free slots
-      heading: Free slots
+      title: My free times
+      heading: My free times
       empty: No free slots yet
       new_action: Add Free slot
     show:
@@ -215,26 +221,52 @@ en:
       title: Matches
       heading: Matches
       empty: No matches yet
+      upcoming: Upcoming
+      upcoming_hint: Still to play, soonest first. Matches without a time are at the end.
+      no_upcoming: No upcoming matches. Add free times and the app books matches when they overlap.
+      past: Past
+      past_hint: Played, waiting for a score to be confirmed, cancelled, or time gone by without a score. Most recent first.
+      no_past: No past matches yet.
     show:
       title: "%{descriptor}"
     match:
       back: All matches
-      edit_action: Edit
+      edit_action: Enter score
+      reschedule: Reschedule
       events:
+        submit_score: Submit score
         confirm_score: Confirm score
         reject_score: Reject score
-        cancel: Cancel
+        cancel: Cancel match
     edit:
-      title: Edit Match
-      heading: Edit Match
+      title: Enter score
+      heading: Enter score
     edit_form:
       errors: Please correct the highlighted fields
-      cancel: Cancel
+      cancel: Back
+      scores: Games
+      game: Game %{game}
+      game_points: Game %{game} points for %{player}
+      rules: "This league plays best of %{best_of} games: first to win %{games}. A game is won at 11 or more, by 2 clear points (12–10, 14–12…)."
+      submit_score: Submit score
+      save: Save for later
+      after_submit: After you submit, %{opponent} confirms or rejects the score.
+      live:
+        over: "Match over: %{winner} wins %{score}"
+        next_game: Game %{game} needed
+        unfinished: "Game %{game}: %{one}–%{two} isn't a finished game. A game needs at least 11 points and a 2-point lead, and past 11 it ends exactly 2 apart (like 14–12)."
+        both_scores: Game %{game} needs both players' points.
+        gap: Game %{game} comes after a blank game. Enter games in order.
+        after_win: "Game %{game} isn't needed: the match was already won."
     new_box_form:
       errors: Please correct the highlighted fields
       cancel: Cancel
     update:
       success: Match updated.
+    submit_score:
+      success: Score submitted. %{opponent} will confirm it.
+      refused: Submit score is not available for this match in its current state.
+      incomplete: The score isn't a finished match yet. In a best-of-%{best_of} match one player needs to win %{games} games.
     confirm_score:
       success: Status changed to Played.
       refused: Confirm score is not available for this match in its current state.
@@ -246,3 +278,5 @@ en:
       refused: Cancel is not available for this match in its current state.
     list_item:
       view: View
+      score: Score
+      no_score: Score not entered yet

@@ -5,5 +5,7 @@
 import { application } from "./application"
 
 import FormErrorsController from "./form_errors_controller"
+import ScoreController from "./score_controller"
 
 application.register("form-errors", FormErrorsController)
+application.register("score", ScoreController)

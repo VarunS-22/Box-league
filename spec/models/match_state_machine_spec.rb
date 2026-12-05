@@ -32,14 +32,15 @@ RSpec.describe Match, type: :model do
   end
 
   it "submit_score transitions status from scheduled" do
-    record = build(:match)
+    # submit_score needs a finished score and the player who pressed it (match.status.submit_score's owner rule).
+    record = build(:match, :with_finished_score)
     record.write_attribute(:status, "scheduled")
     effect_before = Time.current
 
     record.save!
 
-    expect(record.may_submit_score?).to be(true)
-    record.submit_score!
+    expect(record.may_submit_score?(record.player_one)).to be(true)
+    record.submit_score!(record.player_one)
     record.reload
     expect(record.status).to eq("awaiting_confirmation")
     expect(record.awaiting_confirmation?).to be(true)
@@ -256,13 +257,25 @@ RSpec.describe Match, type: :model do
     expect(record.status).to eq("cancelled")
   end
 
-  it "submit_score does what match.status.submit_score describes" do
-    raise NotImplementedError,
-      "match.status.submit_score is not written yet. Replace this example with one that checks that submit_score! does what its owner description says: Records the player who pressed it as Score entered by. Allowed only when the score is a finished match under the League's Match format: one player has won 2 games (Best of 3 games) or 3 games (Best of 5 games), and every game passes the squash scoring rule."
+  it "submit_score records who entered the score and needs a finished match" do
+    record = create(:match, game_1_player_one: 11, game_1_player_two: 7, game_2_player_one: 11, game_2_player_two: 9)
+
+    expect(record.may_submit_score?(record.player_two)).to be(false)
+    expect { record.submit_score!(record.player_two) }.to raise_error(AASM::InvalidTransition)
+
+    record.update!(game_3_player_one: 11, game_3_player_two: 5)
+    record.submit_score!(record.player_two)
+    record.reload
+
+    expect(record).to be_awaiting_confirmation
+    expect(record.score_entered_by).to eq(record.player_two)
   end
 
-  it "a caller fires match.status.submit_score" do
-    raise NotImplementedError,
-      "What fires match.status.submit_score is not written yet. No generated page, route, or action calls Match#submit_score!. Write an example that checks that what you add moves status from scheduled to awaiting_confirmation, here or in a request or system spec, then delete this placeholder."
+  it "submit_score refuses a player outside the match" do
+    record = create(:match, :with_finished_score)
+    outsider = create(:player)
+
+    expect(record.may_submit_score?(outsider)).to be(false)
+    expect(record.may_submit_score?).to be(false)
   end
 end

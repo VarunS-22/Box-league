@@ -9,11 +9,11 @@
           aria: {current: ("page" if controller_path.split("/").first == "leagues")} %>
       </li>
     <% end %>
-    <% if navigation_account %>
+    <% if navigation_account && allowed_to?(:use_app?, navigation_account, with: PlayerPolicy) %>
       <li>
-        <%= link_to t("availabilities.index.heading"), availabilities_path,
+        <%= link_to t("standings.show.heading"), standings_path,
           class: "btn", data: {variant: "ghost", size: "sm"},
-          aria: {current: ("page" if controller_path.split("/").first == "availabilities")} %>
+          aria: {current: ("page" if controller_path == "standings")} %>
       </li>
     <% end %>
     <% if navigation_account && allowed_to?(:use_app?, navigation_account, with: PlayerPolicy) %>
@@ -21,6 +21,13 @@
         <%= link_to t("matches.index.heading"), matches_path,
           class: "btn", data: {variant: "ghost", size: "sm"},
           aria: {current: ("page" if controller_path.split("/").first == "matches")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("availabilities.index.heading"), availabilities_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "availabilities")} %>
       </li>
     <% end %>
     <% if navigation_account %>

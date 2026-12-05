@@ -36,7 +36,7 @@ class AvailabilitiesController < ApplicationController
     authorize! @availability, to: :manage?, with: AvailabilityPolicy
     if @availability.save
       redirect_to availability_path(@availability), status: :see_other,
-        success: t(".success")
+        success: with_bookings(t(".success"))
     else
       render :new, status: :unprocessable_content
     end
@@ -50,7 +50,7 @@ class AvailabilitiesController < ApplicationController
     authorize! @availability, to: :manage?, with: AvailabilityPolicy
     if @availability.update(availability_params)
       redirect_to availability_path(@availability), status: :see_other,
-        success: t(".success")
+        success: with_bookings(t(".success"))
     else
       render :edit, status: :unprocessable_content
     end
@@ -60,10 +60,17 @@ class AvailabilitiesController < ApplicationController
     authorize! @availability, to: :destroy?, with: AvailabilityPolicy
     @availability.destroy!
     redirect_to availabilities_path, status: :see_other,
-      success: t(".success")
+      success: with_bookings(t(".success"))
   end
 
   private
+
+  # Free times changed, so look for new matches in the player's current boxes (MatchMaker).
+  def with_bookings(message)
+    booked = MatchMaker.for_player(current_account)
+    return message if booked.empty?
+    [message, t("availabilities.booked", count: booked.size)].join(" ")
+  end
 
   def set_availability
     @availability = authorized_scope(Availability.all, type: :active_record_relation, as: :manage, with: AvailabilityPolicy).find(params.expect(:id))

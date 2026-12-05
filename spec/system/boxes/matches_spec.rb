@@ -8,13 +8,16 @@ RSpec.describe "Box matches forms", type: :system do
 
     parent_record = create(:box)
 
+    # A match needs two different players from its box (Match#players_differ, Match#players_in_box).
     selected_player_one = create(:player, name: "name_updated")
 
-    selected_player_two = selected_player_one
+    selected_player_two = create(:player, name: "second_player")
+
+    [selected_player_one, selected_player_two].each { |player| create(:membership, box: parent_record, player:) }
 
     existing_ids = Match.pluck(:id)
 
-    submitted_values = {player_one_id: selected_player_one.id, player_two_id: selected_player_two.id, scheduled_at: Time.utc(2000, 1, 1)}
+    submitted_values = {player_one_id: selected_player_one.id, player_two_id: selected_player_two.id, scheduled_at: Time.zone.local(2000, 1, 1)}
 
     visit "/login"
     fill_in "email", with: account.email

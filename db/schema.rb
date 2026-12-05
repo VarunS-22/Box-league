@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_10_000007) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_223107) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -66,6 +66,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_10_000007) do
     t.index ["box_id"], name: "index_matches_on_box_id"
     t.index ["player_one_id"], name: "index_matches_on_player_one_id"
     t.index ["player_two_id"], name: "index_matches_on_player_two_id"
+    t.index ["scheduled_at", "id"], name: "index_matches_on_scheduled_at_nulls_last_and_id"
     t.index ["score_entered_by_id"], name: "index_matches_on_score_entered_by_id"
   end
 

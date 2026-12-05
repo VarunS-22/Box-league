@@ -1,0 +1,49 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading"), hide_in_native: true %>
+      <p class="text-muted-foreground">
+        <%= t(".now", one: @match.player_one.name, two: @match.player_two.name,
+          time: @match.scheduled_at ? l(@match.scheduled_at, format: :match) : t(".unscheduled")) %>
+        <%= t(".opponent_sees", opponent: @match.opponent_of(current_account).name) %>
+      </p>
+    </header>
+    <section class="scaffold-form @container">
+      <%= form_with model: @match, html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <%= render "shared/ui/form_errors", errors: @match.errors,
+          field_ids: {scheduled_at: form.field_id(:scheduled_at)}, title: t("matches.edit_form.errors"), id: form.field_id(:errors) %>
+        <fieldset class="space-y-2">
+          <legend class="label"><%= t(".suggested", minutes: MatchMaker::MATCH_LENGTH.in_minutes.to_i) %></legend>
+          <% if @suggestions.any? %>
+            <% @suggestions.each_with_index do |suggestion, index| %>
+              <label class="item record-list-item">
+                <span>
+                  <%= radio_button_tag :suggested_at, suggestion.starts_at.iso8601, index.zero? %>
+                  <%= l(suggestion.starts_at, format: :match) %>
+                </span>
+                <small class="text-muted-foreground">
+                  <%= t(".both_free", from: l(suggestion.free_from, format: :time_only), until: l(suggestion.free_until, format: :time_only)) %>
+                </small>
+              </label>
+            <% end %>
+          <% else %>
+            <p class="text-sm text-muted-foreground"><%= t(".no_suggestions") %></p>
+          <% end %>
+          <label class="item record-list-item">
+            <span><%= radio_button_tag :suggested_at, "other", @suggestions.empty? %> <%= t(".other") %></span>
+          </label>
+        </fieldset>
+        <%= render "shared/ui/field", form:, attribute: :scheduled_at do |aria| %>
+          <%= form.label :scheduled_at, t("matches.reschedule.other_time"), class: "label" %>
+          <%= form.datetime_local_field :scheduled_at, class: "input w-full", aria: %>
+        <% end %>
+        <div class="form-actions">
+          <%= form.button t(".save"), class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".back"), match_path(@match), class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </article>
+</section>

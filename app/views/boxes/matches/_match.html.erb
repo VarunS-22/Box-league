@@ -19,7 +19,7 @@
         </div>
         <div>
           <dt><%= Match.human_attribute_name(:scheduled_at) %></dt>
-          <dd class="whitespace-pre-wrap"><%= (match.scheduled_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+          <dd class="whitespace-pre-wrap"><%= (match.scheduled_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :match) } %></dd>
         </div>
         <div>
           <dt><%= Match.human_attribute_name(:status) %></dt>

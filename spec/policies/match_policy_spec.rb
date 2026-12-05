@@ -40,4 +40,36 @@ RSpec.describe MatchPolicy do
     expect(described_class.new(record, user: user).apply(:confirm_score?)).to be_falsey
     expect(described_class.new(nil, user: user).apply(:confirm_score?)).to be_falsey
   end
+
+  def awaiting_match(entered_by_side: :one)
+    match = create(:match, :with_finished_score)
+    match.submit_score!((entered_by_side == :one) ? match.player_one : match.player_two)
+    match
+  end
+
+  it "allows confirm_score only for the opponent of whoever entered the score" do
+    match = awaiting_match
+    outsider = create(:player)
+
+    expect(described_class.new(match, user: match.player_two).apply(:confirm_score?)).to be_truthy
+    expect(described_class.new(match, user: match.player_one).apply(:confirm_score?)).to be_falsey
+    expect(described_class.new(match, user: outsider).apply(:confirm_score?)).to be_falsey
+    expect(described_class.new(match, user: nil).apply(:confirm_score?)).to be_falsey
+  end
+
+  it "shows in the confirm_score scope only matches the account may confirm" do
+    mine_to_confirm = awaiting_match
+    opponent = mine_to_confirm.player_two
+    entered_by_me = create(:match, :with_finished_score, box: mine_to_confirm.box, player_one: opponent, player_two: create(:player))
+    entered_by_me.submit_score!(opponent)
+    unscored = create(:match)
+
+    scope = described_class.new(user: opponent).apply_scope(Match.all, type: :active_record_relation, name: :confirm_score)
+    expect(scope).to contain_exactly(mine_to_confirm)
+    [opponent, mine_to_confirm.player_one, unscored.player_one].each do |account|
+      allowed = Match.all.select { |match| described_class.new(match, user: account).apply(:confirm_score?) }
+      expect(described_class.new(user: account).apply_scope(Match.all, type: :active_record_relation, name: :confirm_score))
+        .to match_array(allowed)
+    end
+  end
 end

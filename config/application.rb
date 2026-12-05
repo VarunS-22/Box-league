@@ -22,6 +22,11 @@ module BoxLeague
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
+    # Lets a locale give an attribute its own full-message format (the squash score messages name their game).
+    config.active_model.i18n_customize_full_message = true
+
+    # The club plays in Chicago: times are entered and shown in US Central time and stored in UTC.
+    config.time_zone = "Central Time (US & Canada)"
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.

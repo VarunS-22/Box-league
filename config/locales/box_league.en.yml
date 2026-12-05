@@ -1,0 +1,67 @@
+en:
+  squash_score:
+    unfinished: "Game %{game}: %{one}–%{two} isn't a finished game. A game needs at least 11 points and a 2-point lead, and past 11 it ends exactly 2 apart (like 14–12)."
+    both_scores: "Game %{game} needs both players' points."
+    gap: "Game %{game} comes after a blank game. Enter games in order."
+    after_win: "Game %{game} isn't needed: the match was already won."
+    beyond_format: "Game %{game} isn't played in a best-of-%{best_of} match."
+  activerecord:
+    errors:
+      models:
+        match:
+          attributes:
+            game_1_player_one:
+              format: "%{message}"
+            game_2_player_one:
+              format: "%{message}"
+            game_3_player_one:
+              format: "%{message}"
+            game_4_player_one:
+              format: "%{message}"
+            game_5_player_one:
+              format: "%{message}"
+          same_player: "must be a different player from Player 1"
+          not_in_box: "must be in this match's box (%{name} isn't)"
+        membership:
+          already_in_league_box: "is already in another box in this league"
+  standings:
+    show:
+      title: Standings – %{box}
+      heading: Standings
+      rules: "%{league} · 3 points for a win, 1 for a loss. Level on points? Game difference decides. Only confirmed scores count."
+      box: Box
+      your_box: "%{box} (your box)"
+      show: Show
+      progress: "%{played} of %{total} matches played"
+      place: "#"
+      player: Player
+      played: Played
+      won: Won
+      lost: Lost
+      games: Games
+      difference: "+/−"
+      points: Points
+      you: "%{name} (you)"
+      no_players: No players in this box yet
+      waiting: "%{one} v %{two} isn't counted yet: the score is waiting to be confirmed."
+      view_match: View match
+    empty:
+      none: There are no boxes yet. An organiser adds leagues and boxes.
+  time:
+    formats:
+      time_only: "%H:%M"
+      match: "%a %-d %b · %H:%M"
+  matches:
+    reschedule:
+      title: Reschedule
+      heading: Reschedule
+      now: "%{one} v %{two}. Now: %{time}."
+      unscheduled: not scheduled yet
+      opponent_sees: "%{opponent} sees the new time on the match page."
+      suggested: "When you're both free for %{minutes} minutes (from your free times)"
+      both_free: "both free %{from}–%{until}"
+      no_suggestions: Your free times don't overlap for long enough yet. Pick another time below, or add free times.
+      other: Another time
+      other_time: Another time
+      save: Save new time
+      back: Back

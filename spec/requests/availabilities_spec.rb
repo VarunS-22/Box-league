@@ -230,4 +230,21 @@ RSpec.describe "Availability", type: :request do
     }.not_to change { Availability.exists?(record.id) }
     expect(response).to have_http_status(:not_found)
   end
+
+  it "create books a match when the free time overlaps a box-mate's by 45 minutes" do
+    league = create(:league, starts_on: Date.current, ends_on: Date.current + 30)
+    box = create(:box, league:)
+    user = create(:player)
+    box_mate = create(:player)
+    [user, box_mate].each { |player| create(:membership, box:, player:) }
+    from = 2.days.from_now.change(hour: 18)
+    create(:availability, player: box_mate, starts_at: from + 30.minutes, ends_at: from + 3.hours)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+
+    expect {
+      post availabilities_path, params: {availability: {starts_at: from, ends_at: from + 2.hours}}
+    }.to change(Match, :count).by(1)
+    expect(Match.sole).to have_attributes(scheduled_at: from + 30.minutes, box:)
+    expect(flash[:success]).to include(I18n.t("availabilities.booked", count: 1))
+  end
 end

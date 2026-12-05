@@ -1,0 +1,68 @@
+<% content_for :title, t(".title", box: @box.name) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <div class="page-head">
+    <div>
+      <%= render "shared/ui/page_heading", title: t(".heading"), hide_in_native: true %>
+      <p class="text-muted-foreground"><%= t(".rules", league: @league.name) %></p>
+    </div>
+    <%= form_with url: standings_path, method: :get, class: "content-actions", data: {turbo_action: "replace"} do |form| %>
+      <%= form.label :box_id, t(".box"), class: "label" %>
+      <%= form.select :box_id,
+        @boxes.map { |box| [(box.id == @own_box_id) ? t(".your_box", box: box.name) : box.name, box.id] },
+        {selected: @box.id}, class: "select w-auto" %>
+      <%= form.submit t(".show"), class: "btn", data: {variant: "outline"}, name: nil %>
+    <% end %>
+  </div>
+
+  <article class="card scaffold-card" aria-labelledby="standings-heading">
+    <header>
+      <h2 id="standings-heading"><%= link_to @box.name, box_path(@box), class: "text-link" %></h2>
+      <p class="text-muted-foreground"><%= t(".progress", played: @standings.matches_played, total: @standings.matches_total) %></p>
+    </header>
+    <section class="table-container">
+      <% if @standings.rows.any? %>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col"><%= t(".place") %></th>
+              <th scope="col"><%= t(".player") %></th>
+              <th scope="col" class="num"><%= t(".played") %></th>
+              <th scope="col" class="num"><%= t(".won") %></th>
+              <th scope="col" class="num"><%= t(".lost") %></th>
+              <th scope="col" class="num"><%= t(".games") %></th>
+              <th scope="col" class="num"><%= t(".difference") %></th>
+              <th scope="col" class="num"><%= t(".points") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @standings.rows.each do |row| %>
+              <% me = row.player == current_account %>
+              <tr class="<%= "me" if me %>">
+                <td><%= row.place %></td>
+                <td><%= me ? t(".you", name: row.player.name) : row.player.name %></td>
+                <td class="num"><%= row.played %></td>
+                <td class="num"><%= row.won %></td>
+                <td class="num"><%= row.lost %></td>
+                <td class="num"><%= row.games_won %>–<%= row.games_lost %></td>
+                <td class="num"><%= (row.game_difference > 0) ? "+#{row.game_difference}" : row.game_difference.to_s.sub("-", "−") %></td>
+                <td class="num"><strong><%= row.points %></strong></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".no_players") %>
+      <% end %>
+    </section>
+    <% if @waiting.any? %>
+      <footer>
+        <ul class="text-sm text-muted-foreground">
+          <% @waiting.each do |match| %>
+            <li><%= t(".waiting", one: match.player_one.name, two: match.player_two.name) %> <%= link_to t(".view_match"), match_path(match), class: "text-link" %></li>
+          <% end %>
+        </ul>
+      </footer>
+    <% end %>
+  </article>
+</section>

@@ -19,6 +19,7 @@ class Boxes::MembershipsController < ApplicationController
     @membership.player = current_account
     authorize! @membership, to: :manage?, with: MembershipPolicy
     if @membership.save
+      MatchMaker.new(@box).call
       redirect_to box_path(@box), status: :see_other
     else
       redirect_to box_path(@box), alert: @membership.errors.full_messages.to_sentence, status: :see_other

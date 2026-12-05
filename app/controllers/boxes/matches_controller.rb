@@ -29,14 +29,18 @@ class Boxes::MatchesController < ApplicationController
 
   def new_player_one_options
     pattern = "%#{Player.sanitize_sql_like(params[:q].to_s.delete("\0"))}%"
-    players = Player.where(Player.arel_table[:name].matches(pattern))
+    # Only players in this box can play its matches (Match#players_in_box).
+    players = Player.where(id: @box.memberships.select(:player_id))
+      .where(Player.arel_table[:name].matches(pattern))
       .order(name: :asc, id: :asc).limit(20)
     render json: players.pluck(:name, :id).map { |label, value| {label:, value:} }
   end
 
   def new_player_two_options
     pattern = "%#{Player.sanitize_sql_like(params[:q].to_s.delete("\0"))}%"
-    players = Player.where(Player.arel_table[:name].matches(pattern))
+    # Only players in this box can play its matches (Match#players_in_box).
+    players = Player.where(id: @box.memberships.select(:player_id))
+      .where(Player.arel_table[:name].matches(pattern))
       .order(name: :asc, id: :asc).limit(20)
     render json: players.pluck(:name, :id).map { |label, value| {label:, value:} }
   end

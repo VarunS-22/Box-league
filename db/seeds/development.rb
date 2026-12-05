@@ -52,13 +52,13 @@ box_2 = Box.find_or_create_by!(league: nov_dec_26, name: "Box 2")
 
 old_box_1 = Box.find_or_create_by!(league: sep_oct_26, name: "Box 1")
 
-Availability.find_or_create_by!(starts_at: Time.iso8601("2026-12-07T18:00:00Z"), ends_at: Time.iso8601("2026-12-07T20:00:00Z"), player: demo)
+Availability.find_or_create_by!(starts_at: Time.zone.parse("2026-12-07T18:00:00"), ends_at: Time.zone.parse("2026-12-07T20:00:00"), player: demo)
 
-Availability.find_or_create_by!(starts_at: Time.iso8601("2026-12-10T19:00:00Z"), ends_at: Time.iso8601("2026-12-10T21:00:00Z"), player: demo)
+Availability.find_or_create_by!(starts_at: Time.zone.parse("2026-12-10T19:00:00"), ends_at: Time.zone.parse("2026-12-10T21:00:00"), player: demo)
 
-Availability.find_or_create_by!(starts_at: Time.iso8601("2026-12-07T18:30:00Z"), ends_at: Time.iso8601("2026-12-07T21:00:00Z"), player: alex)
+Availability.find_or_create_by!(starts_at: Time.zone.parse("2026-12-07T18:30:00"), ends_at: Time.zone.parse("2026-12-07T21:00:00"), player: alex)
 
-Availability.find_or_create_by!(starts_at: Time.iso8601("2026-12-10T19:00:00Z"), ends_at: Time.iso8601("2026-12-10T20:00:00Z"), player: priya)
+Availability.find_or_create_by!(starts_at: Time.zone.parse("2026-12-10T19:00:00"), ends_at: Time.zone.parse("2026-12-10T20:00:00"), player: priya)
 
 Membership.find_or_create_by!(box: box_1, player: demo)
 
@@ -80,6 +80,36 @@ Membership.find_or_create_by!(box: old_box_1, player: demo)
 
 Membership.find_or_create_by!(box: old_box_1, player: alex)
 
-Match.find_or_create_by!(scheduled_at: Time.iso8601("2026-12-07T18:30:00Z"), box: box_1, player_one: demo, player_two: alex)
+Match.find_or_create_by!(scheduled_at: Time.zone.parse("2026-12-07T18:30:00"), box: box_1, player_one: demo, player_two: alex)
 
 Match.find_or_create_by!(box: box_2, player_one: jordan, player_two: maria)
+
+# Sample times are club-local (config.time_zone, US Central).
+# Played and awaiting-confirmation samples: only submit_score! reaches these states, so they fire the events the
+# way players do, then keep the Plan's entry and confirmation times.
+seed_scored_match = lambda do |box:, player_one:, player_two:, scheduled_at:, games:, entered_by:, entered_at:, confirmed_at: nil|
+  match = Match.find_or_create_by!(box:, player_one:, player_two:, scheduled_at: Time.zone.parse(scheduled_at))
+  if match.scheduled?
+    games.each_with_index do |(one, two), index|
+      match.public_send(:"game_#{index + 1}_player_one=", one)
+      match.public_send(:"game_#{index + 1}_player_two=", two)
+    end
+    match.save!
+    match.submit_score!(entered_by)
+    match.confirm_score! if confirmed_at
+    match.update_columns(score_entered_at: Time.zone.parse(entered_at), score_confirmed_at: confirmed_at && Time.zone.parse(confirmed_at))
+  end
+  match
+end
+
+seed_scored_match.call(box: box_1, player_one: demo, player_two: sam, scheduled_at: "2026-11-12T19:00:00",
+  games: [[11, 7], [9, 11], [12, 10], [11, 8]], entered_by: sam,
+  entered_at: "2026-11-12T20:00:00", confirmed_at: "2026-11-13T08:30:00")
+
+seed_scored_match.call(box: box_1, player_one: alex, player_two: priya, scheduled_at: "2026-11-18T18:00:00",
+  games: [[11, 4], [11, 8], [11, 6]], entered_by: alex,
+  entered_at: "2026-11-18T19:10:00", confirmed_at: "2026-11-19T12:00:00")
+
+seed_scored_match.call(box: box_1, player_one: demo, player_two: priya, scheduled_at: "2026-11-26T19:00:00",
+  games: [[8, 11], [11, 13], [11, 9], [6, 11]], entered_by: priya,
+  entered_at: "2026-11-26T20:05:00")

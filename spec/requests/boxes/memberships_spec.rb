@@ -64,4 +64,30 @@ RSpec.describe "Box players", type: :request do
     }.not_to change(Membership, :count)
     expect(response).to redirect_to("/login")
   end
+
+  it "create books matches with box-mates whose free times overlap" do
+    league = create(:league, starts_on: Date.current, ends_on: Date.current + 30)
+    box = create(:box, league:)
+    box_mate = create(:player)
+    create(:membership, box:, player: box_mate)
+    user = create(:player)
+    from = 2.days.from_now.change(hour: 18)
+    [user, box_mate].each { |player| create(:availability, player:, starts_at: from, ends_at: from + 1.hour) }
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+
+    expect { post box_memberships_path(box) }.to change(Match, :count).by(1)
+    expect(Match.sole.scheduled_at).to eq(from)
+  end
+
+  it "create refuses a second box in the same league" do
+    league = create(:league)
+    first_box = create(:box, league:, name: "Box 1")
+    second_box = create(:box, league:, name: "Box 2")
+    user = create(:player)
+    create(:membership, box: first_box, player: user)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+
+    expect { post box_memberships_path(second_box) }.not_to change(Membership, :count)
+    expect(flash[:alert]).to include(I18n.t("activerecord.errors.models.membership.already_in_league_box"))
+  end
 end
