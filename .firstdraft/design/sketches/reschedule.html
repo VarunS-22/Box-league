@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reschedule · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html" aria-current="page">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<p class="crumbs"><a href="box.html"><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></a> › <a href="match-scheduled.html"><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span></a> › Reschedule</p>
+<div class="page-head"><div><h1>Reschedule</h1><p>Now: Mon 7 Dec 2026 · 18:30. <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span> sees the new time on the match page.</p></div></div>
+<section class="card" data-sketch-key="reschedule-form">
+  <section>
+    <form class="form-stack" action="#">
+      <fieldset class="form-stack" data-sketch-key="suggested-times">
+        <legend class="label">When you're both free for 45 minutes (from your free times)</legend>
+        <label class="row-link"><span><input type="radio" name="when" checked> Mon 7 Dec · 19:15</span><small>both free 18:30–20:00</small></label>
+        <label class="row-link"><span><input type="radio" name="when"> Another time</span></label>
+      </fieldset>
+      <div><label class="label" for="other-time">Another time</label><input class="input" id="other-time" type="datetime-local" value="2026-12-12T10:00"></div>
+      <div class="actions"><button class="btn" type="submit">Save new time</button><a class="btn" data-variant="ghost" href="match-scheduled.html">Back</a></div>
+    </form>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

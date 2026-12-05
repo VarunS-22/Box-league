@@ -1,0 +1,30 @@
+<%# locals: (league:, cancel_to:) %>
+<%= form_with model: league,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: league.errors,
+    field_ids: {name: form.field_id(:name), starts_on: form.field_id(:starts_on), ends_on: form.field_id(:ends_on), match_format: form.field_id(:match_format)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :name do |aria| %>
+    <%= form.label :name, class: "label" %>
+    <%= form.text_field :name, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/date_field", form: form, attribute: :starts_on,
+    label: league.class.human_attribute_name(:starts_on),
+    value: league.starts_on, required: true,
+    errors: league.errors.full_messages_for(:starts_on) %>
+  <%= render "shared/ui/date_field", form: form, attribute: :ends_on,
+    label: league.class.human_attribute_name(:ends_on),
+    value: league.ends_on, required: true,
+    errors: league.errors.full_messages_for(:ends_on) %>
+  <%= render "shared/ui/field", form:, attribute: :match_format do |aria| %>
+    <%= form.label :match_format, class: "label" %>
+    <%= form.select :match_format, [[I18n.t("enums.league.match_format.best_of_5"), "best_of_5"], [I18n.t("enums.league.match_format.best_of_3"), "best_of_3"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

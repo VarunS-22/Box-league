@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="hotwire-native:sr-only">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "boxes/form", box: @box, cancel_to: league_boxes_path(@league),
+        parent_record: @league %>
+    </section>
+  </article>
+</section>

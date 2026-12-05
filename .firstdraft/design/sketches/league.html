@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nov–Dec '26 Box League · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html" aria-current="page">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<div class="page-head">
+  <div>
+    <h1><span data-plan-pointer="/application/development_data/9/fields/0/value/value">Nov–Dec '26 Box League</span></h1>
+    <p>1 Nov 2026 – 31 Dec 2026 · <span data-sketch-key="league-format">Best of 5 games</span></p>
+  </div>
+  <div class="actions" data-sketch-key="league-organiser-actions" data-sketch-label="Organiser actions">
+    <a class="btn" data-variant="outline" href="#">Edit league</a>
+    <span class="badge" data-variant="secondary">Organisers only</span>
+  </div>
+</div>
+
+<section class="card" data-sketch-key="league-boxes">
+  <header><h2>Boxes</h2><p>Join one box in this league. Everyone in a box plays everyone else once.</p></header>
+  <section>
+    <ul class="list">
+      <li><a class="row-link" href="box.html" data-sketch-key="box-1-row"><span><strong><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></strong><br><small>4 players · you are in this box</small></span><span class="badge">Your box</span></a></li>
+      <li><a class="row-link" href="#" data-sketch-key="box-2-row"><span><strong><span data-plan-pointer="/application/development_data/11/fields/0/value/value">Box 2</span></strong><br><small>4 players</small></span><span aria-hidden="true">›</span></a></li>
+    </ul>
+  </section>
+  <footer class="organiser-only">
+    <form class="actions" action="#" data-sketch-key="add-box-form" data-sketch-label="Add a box (organisers)">
+      <label class="label" for="box-name">New box</label>
+      <input class="input" id="box-name" name="box[name]" placeholder="Box 3" style="max-width:12rem">
+      <button class="btn" type="submit">Add box</button>
+      <span class="note">Only organisers see this.</span>
+    </form>
+  </footer>
+</section>
+
+<section class="card">
+  <header><h2>Other leagues</h2></header>
+  <section>
+    <ul class="list"><li><a class="row-link" href="#"><span><span data-plan-pointer="/application/development_data/8/fields/0/value/value">Sep–Oct '26 Box League</span><br><small>1 Sep – 31 Oct 2026 · Best of 3 games</small></span><span aria-hidden="true">›</span></a></li></ul>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

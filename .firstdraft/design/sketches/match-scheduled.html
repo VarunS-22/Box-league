@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Player v Alex Morgan · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html" aria-current="page">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<p class="crumbs"><a href="league.html"><span data-plan-pointer="/application/development_data/9/fields/0/value/value">Nov–Dec '26 Box League</span></a> › <a href="box.html"><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></a> › Match</p>
+<div class="page-head">
+  <div><h1 class="vs"><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span></h1><p>Mon 7 Dec 2026 · 18:30 · 45 minutes · book your own court</p></div>
+  <span class="badge" data-variant="outline">Scheduled</span>
+</div>
+<div class="state-flow" aria-label="Score steps"><span class="badge">Scheduled</span> → <span>Score entered, awaiting confirmation</span> → <span>Played</span></div>
+<section class="card" data-sketch-key="match-actions-scheduled">
+  <header><h2>Before and after you play</h2><p>Type in the games, then submit. <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span> confirms the score before it counts.</p></header>
+  <footer class="actions">
+    <a class="btn" href="match-edit.html" data-sketch-key="enter-score">Enter score</a>
+    <a class="btn" data-variant="outline" href="reschedule.html" data-sketch-key="reschedule">Reschedule</a>
+    <form action="#"><button class="btn" data-variant="outline" type="submit" data-sketch-key="cancel-match">Cancel match</button></form>
+  </footer>
+</section>
+
+</main>
+</body>
+</html>

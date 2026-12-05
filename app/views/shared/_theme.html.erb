@@ -1,0 +1,11 @@
+<%= render "shared/theme_metadata" %>
+<script>
+  {
+    const root = document.documentElement;
+    if (root.dataset.themeMode === "auto") {
+      const theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.classList.toggle("dark", theme === "dark");
+      root.dataset.theme = theme;
+    }
+  }
+</script>

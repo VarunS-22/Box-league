@@ -1,0 +1,25 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-list hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading"), hide_in_native: true %>
+
+    </header>
+    <section class="record-list-body">
+      <% if @matches.any? %>
+        <ul class="item-group record-list">
+          <%= render partial: "matches/list_item", collection: @matches, as: :match,
+            locals: {dom_prefix: :list} %>
+        </ul>
+        <%= render "shared/cursor_pagination", pagy: @pagy %>
+      <% elsif params[:page].present? %>
+        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+          description: t("shared.pagination.empty.body"),
+          action_label: t("shared.pagination.empty.action"), action_path: matches_path %>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".empty") %>
+      <% end %>
+    </section>
+  </article>
+</section>

@@ -1,0 +1,53 @@
+<% navigation_account = current_account %>
+
+<nav aria-label="<%= t(".label") %>">
+  <ul class="flex flex-wrap items-center gap-1">
+    <% if navigation_account && allowed_to?(:use_app?, navigation_account, with: PlayerPolicy) %>
+      <li>
+        <%= link_to t("leagues.index.heading"), leagues_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "leagues")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("availabilities.index.heading"), availabilities_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "availabilities")} %>
+      </li>
+    <% end %>
+    <% if navigation_account && allowed_to?(:use_app?, navigation_account, with: PlayerPolicy) %>
+      <li>
+        <%= link_to t("matches.index.heading"), matches_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "matches")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t(".account"), account_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "accounts")} %>
+      </li>
+    <% end %>
+    <% if request.env.key?("rodauth") %>
+      <% if navigation_account %>
+        <li>
+          <%= button_to t(".sign_out"), rodauth.logout_path,
+            method: :post, class: "btn", data: {variant: "ghost", size: "sm"}, form: {data: {turbo: false}} %>
+        </li>
+      <% else %>
+        <li>
+          <%= link_to t(".sign_in"), rodauth.login_path,
+            class: "btn", data: {variant: "ghost", size: "sm"},
+            aria: {current: ("page" if request.path == rodauth.login_path)} %>
+        </li>
+        <li>
+          <%= link_to t(".sign_up"), rodauth.create_account_path,
+            class: "btn", data: {size: "sm"},
+            aria: {current: ("page" if request.path == rodauth.create_account_path)} %>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</nav>

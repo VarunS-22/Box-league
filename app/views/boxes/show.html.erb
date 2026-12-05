@@ -1,0 +1,80 @@
+<% descriptor = @box.name %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "box", box: @box %>
+  <% if @can_read_memberships %>
+    <section class="card scaffold-card" aria-labelledby="memberships-collection">
+      <header>
+        <h2 id="memberships-collection"><%= Box.human_attribute_name(:memberships) %></h2>
+        <div class="content-actions">
+          <% if @own_membership %>
+            <%= button_to t(".collections.undo.memberships"), membership_path(@own_membership), method: :delete, class: "btn" %>
+          <% elsif @can_create_memberships %>
+            <%= button_to Membership.model_name.human, box_memberships_path(@box), class: "btn" %>
+          <% end %>
+        </div>
+      </header>
+      <section class="record-list-body">
+        <% if @memberships.any? %>
+          <ul class="item-group record-list" aria-label="<%= Box.human_attribute_name(:memberships) %>">
+            <%= render partial: "memberships/list_item", collection: @memberships, as: :membership,
+              locals: {heading_tag: :h3, dom_prefix: dom_id(@box, :memberships)} %>
+            <% if @memberships_pagy.next %>
+              <li>
+                <%= link_to box_memberships_path(@box), class: "item record-list-item" do %>
+                  <section>
+                    <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                  </section>
+                  <aside aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </aside>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Box.human_attribute_name(:memberships)) %></p>
+        <% end %>
+      </section>
+    </section>
+  <% end %>
+  <% if @can_read_matches %>
+    <section class="card scaffold-card" aria-labelledby="matches-collection">
+      <header>
+        <h2 id="matches-collection"><%= Box.human_attribute_name(:matches) %></h2>
+        <div class="content-actions">
+          <% if @can_create_matches %>
+            <%= link_to t(".collections.add", entity: Match.model_name.human), new_box_match_path(@box), class: "btn" %>
+          <% end %>
+        </div>
+      </header>
+      <section class="record-list-body">
+        <% if @matches.any? %>
+          <ul class="item-group record-list" aria-label="<%= Box.human_attribute_name(:matches) %>">
+            <%= render partial: "boxes/matches/match", collection: @matches,
+              locals: {dom_prefix: dom_id(@box, :matches)} %>
+            <% if @matches_pagy.next %>
+              <li>
+                <%= link_to box_matches_path(@box), class: "item record-list-item" do %>
+                  <section>
+                    <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                  </section>
+                  <aside aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </aside>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Box.human_attribute_name(:matches)) %></p>
+        <% end %>
+      </section>
+    </section>
+  <% end %>
+</section>

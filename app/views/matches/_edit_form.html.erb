@@ -1,0 +1,58 @@
+<%# locals: (match:, cancel_to:) %>
+<%= form_with model: match,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: match.errors,
+    field_ids: {scheduled_at: form.field_id(:scheduled_at), game_1_player_one: form.field_id(:game_1_player_one), game_1_player_two: form.field_id(:game_1_player_two), game_2_player_one: form.field_id(:game_2_player_one), game_2_player_two: form.field_id(:game_2_player_two), game_3_player_one: form.field_id(:game_3_player_one), game_3_player_two: form.field_id(:game_3_player_two), game_4_player_one: form.field_id(:game_4_player_one), game_4_player_two: form.field_id(:game_4_player_two), game_5_player_one: form.field_id(:game_5_player_one), game_5_player_two: form.field_id(:game_5_player_two)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :scheduled_at do |aria| %>
+    <%= form.label :scheduled_at, class: "label" %>
+    <%= form.datetime_local_field :scheduled_at, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_1_player_one do |aria| %>
+    <%= form.label :game_1_player_one, class: "label" %>
+    <%= form.number_field :game_1_player_one, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_1_player_two do |aria| %>
+    <%= form.label :game_1_player_two, class: "label" %>
+    <%= form.number_field :game_1_player_two, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_2_player_one do |aria| %>
+    <%= form.label :game_2_player_one, class: "label" %>
+    <%= form.number_field :game_2_player_one, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_2_player_two do |aria| %>
+    <%= form.label :game_2_player_two, class: "label" %>
+    <%= form.number_field :game_2_player_two, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_3_player_one do |aria| %>
+    <%= form.label :game_3_player_one, class: "label" %>
+    <%= form.number_field :game_3_player_one, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_3_player_two do |aria| %>
+    <%= form.label :game_3_player_two, class: "label" %>
+    <%= form.number_field :game_3_player_two, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_4_player_one do |aria| %>
+    <%= form.label :game_4_player_one, class: "label" %>
+    <%= form.number_field :game_4_player_one, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_4_player_two do |aria| %>
+    <%= form.label :game_4_player_two, class: "label" %>
+    <%= form.number_field :game_4_player_two, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_5_player_one do |aria| %>
+    <%= form.label :game_5_player_one, class: "label" %>
+    <%= form.number_field :game_5_player_one, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :game_5_player_two do |aria| %>
+    <%= form.label :game_5_player_two, class: "label" %>
+    <%= form.number_field :game_5_player_two, step: 1, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

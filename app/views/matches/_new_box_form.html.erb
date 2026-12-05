@@ -1,0 +1,28 @@
+<%# locals: (match:, cancel_to:, match_player_one_id_options:, match_player_two_id_options:, match_player_one_id_search_url:, match_player_two_id_search_url:, parent_record:) %>
+<%= form_with model: [parent_record, match],
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: match.errors,
+    field_ids: {player_one: form.field_id(:player_one_id), player_two: form.field_id(:player_two_id), scheduled_at: form.field_id(:scheduled_at)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/reference_field", form: form, attribute: :player_one_id,
+    options: match_player_one_id_options, search_url: match_player_one_id_search_url,
+    label: match.class.human_attribute_name(:player_one),
+    value: match.player_one_id, required: true,
+    errors: match.errors.full_messages_for(:player_one) %>
+  <%= render "shared/ui/reference_field", form: form, attribute: :player_two_id,
+    options: match_player_two_id_options, search_url: match_player_two_id_search_url,
+    label: match.class.human_attribute_name(:player_two),
+    value: match.player_two_id, required: true,
+    errors: match.errors.full_messages_for(:player_two) %>
+  <%= render "shared/ui/field", form:, attribute: :scheduled_at do |aria| %>
+    <%= form.label :scheduled_at, class: "label" %>
+    <%= form.datetime_local_field :scheduled_at, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

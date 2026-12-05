@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enter score · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html" aria-current="page">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<p class="crumbs"><a href="box.html"><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></a> › <a href="match-scheduled.html"><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span></a> › Enter score</p>
+<div class="page-head"><div><h1>Enter score</h1><p>This league plays best of 5 games: first to win 3. A game is won at 11 or more, by 2 clear points (12–10, 14–12…).</p></div></div>
+<section class="card" data-sketch-key="score-form">
+  <section>
+    <form class="form-stack" action="#">
+      <div class="score-grid">
+        <span></span><strong><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span></strong><strong><span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span></strong>
+        <label class="label" for="g1a">Game 1</label><input class="input" id="g1a" inputmode="numeric" value="11"><input class="input" aria-label="Game 1 Alex" inputmode="numeric" value="6">
+        <label class="label" for="g2a">Game 2</label><input class="input" id="g2a" inputmode="numeric" value="14"><input class="input" aria-label="Game 2 Alex" inputmode="numeric" value="12">
+        <label class="label" for="g3a">Game 3</label><input class="input" id="g3a" inputmode="numeric" value="9"><input class="input" aria-label="Game 3 Alex" inputmode="numeric" value="11">
+        <label class="label" for="g4a">Game 4</label><input class="input" id="g4a" inputmode="numeric" value=""><input class="input" aria-label="Game 4 Alex" inputmode="numeric" value="">
+        <label class="label" for="g5a">Game 5</label><input class="input" id="g5a" inputmode="numeric" disabled placeholder="not needed yet"><input class="input" aria-label="Game 5 Alex" inputmode="numeric" disabled placeholder="not needed yet">
+      </div>
+      <div class="alert" role="status" data-sketch-key="live-status-needs-more">
+        <h2><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> leads 2–1: Game 4 needed</h2>
+        <section>Submit stays off until someone has won 3 games. Save for later keeps what you've typed.</section>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit" disabled data-sketch-key="submit-score">Submit score</button>
+        <button class="btn" data-variant="outline" type="submit" data-sketch-key="save-for-later">Save for later</button>
+        <a class="btn" data-variant="ghost" href="match-scheduled.html">Back</a>
+      </div>
+      <p class="note">After you submit, <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span> sees Confirm score and Reject score. Until then the match shows "Score entered, awaiting confirmation".</p>
+    </form>
+  </section>
+</section>
+<div class="grid-2" data-sketch-key="live-status-examples">
+  <div class="alert" role="status" data-sketch-key="live-status-over">
+    <h2>When it's over: "Match over: Demo wins 3–1"</h2>
+    <section>After 11–6, 14–12, 9–11, 11–7, game 5 switches off and Submit score turns on.</section>
+  </div>
+  <div class="alert" data-variant="destructive" role="alert" data-sketch-key="invalid-score">
+    <h2>Game 2: 11–10 isn't finished</h2>
+    <section>A game needs at least 11 points and a 2-point lead. Past 11 it ends exactly 2 apart, like 14–12.</section>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

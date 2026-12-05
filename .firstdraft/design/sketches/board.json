@@ -1,0 +1,144 @@
+{
+  "screens": [
+    {
+      "id": "league",
+      "name": "League and its boxes",
+      "source": "league.html",
+      "sample_keys": [
+        "01a22f1a-12d5-7eb6-96d6-ebb57256ef69",
+        "01a22f1a-12d5-70de-bac7-42047f547c46",
+        "01a22f1a-12d5-7c40-b136-3e1c3a327a34",
+        "01a22f1a-12d5-7c1c-ab3a-6cbb6900fb6f",
+        "01a22f1a-12d5-713c-bc4e-8ef936be2c62"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d4-7462-ab84-09ad690c2a20",
+        "01a22f1a-12d4-7c5b-8a68-7fe404164892",
+        "01a2483b-efa8-7dfd-a9b3-8c08bd21b759"
+      ]
+    },
+    {
+      "id": "box",
+      "name": "Box and its players",
+      "source": "box.html",
+      "sample_keys": [
+        "01a22f1a-12d5-7c40-b136-3e1c3a327a34",
+        "01a22f1a-12d5-713c-bc4e-8ef936be2c62",
+        "01a22f1a-12d5-7571-980c-b8342d8af0a8",
+        "01a22f1a-12d5-75bd-a13e-21fdcf8452a0",
+        "01a22f1a-12d5-703d-ac31-0dcd0797a298"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d4-7c5b-8a68-7fe404164892",
+        "01a22f1a-12d4-7a8e-b288-397aa946cc54"
+      ]
+    },
+    {
+      "id": "standings",
+      "name": "Standings",
+      "source": "standings.html",
+      "sample_keys": [
+        "01a22f1a-12d5-7c40-b136-3e1c3a327a34",
+        "01a22f1a-12d6-7887-a289-4bfb58e4a1b2",
+        "01a22f1a-12d6-783b-82fb-51ec98a08782",
+        "01a22f34-4348-7134-9522-63d996360fbb",
+        "01a22f1a-12d5-713c-bc4e-8ef936be2c62",
+        "01a22f1a-12d5-7571-980c-b8342d8af0a8",
+        "01a22f1a-12d5-75bd-a13e-21fdcf8452a0",
+        "01a22f1a-12d5-703d-ac31-0dcd0797a298"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d4-7c5b-8a68-7fe404164892",
+        "01a22f1a-12d5-72e4-aba5-9eb1530d69e0"
+      ]
+    },
+    {
+      "id": "free-times",
+      "name": "My free times",
+      "source": "free-times.html",
+      "sample_keys": [
+        "01a22f1a-12d5-71a9-89b1-20eb56c39c90",
+        "01a22f1a-12d5-75d8-b6d8-eab0a01f8c1b",
+        "01a22f1a-12d5-713c-bc4e-8ef936be2c62"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d4-7f4e-98a3-f87882d65407"
+      ]
+    },
+    {
+      "id": "match-scheduled",
+      "name": "Scheduled match",
+      "source": "match-scheduled.html",
+      "sample_keys": [
+        "01a22f1a-12d6-7c2b-8fcb-5fcae5a44c4e",
+        "01a22f1a-12d5-713c-bc4e-8ef936be2c62",
+        "01a22f1a-12d5-7571-980c-b8342d8af0a8"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d5-72e4-aba5-9eb1530d69e0",
+        "01a22f33-eaf4-7a67-9abc-228b552a61b8"
+      ]
+    },
+    {
+      "id": "reschedule",
+      "name": "Reschedule a match",
+      "source": "reschedule.html",
+      "sample_keys": [
+        "01a22f1a-12d6-7c2b-8fcb-5fcae5a44c4e",
+        "01a22f1a-12d5-71a9-89b1-20eb56c39c90",
+        "01a22f1a-12d6-7c6b-b9ed-143aa7eaa179"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d5-72e4-aba5-9eb1530d69e0",
+        "01a22f1a-12d4-7f4e-98a3-f87882d65407"
+      ]
+    },
+    {
+      "id": "match-edit",
+      "name": "Enter and submit score",
+      "source": "match-edit.html",
+      "sample_keys": [
+        "01a22f1a-12d6-7c2b-8fcb-5fcae5a44c4e"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d5-72e4-aba5-9eb1530d69e0",
+        "01a22f33-eaf4-73fa-8bb9-8774f013ac93",
+        "01a2483b-efa9-770f-af7e-6c936f41890b"
+      ]
+    },
+    {
+      "id": "match-confirm",
+      "name": "Confirm or reject a score",
+      "source": "match-confirm.html",
+      "sample_keys": [
+        "01a22f34-4348-7134-9522-63d996360fbb",
+        "01a22f1a-12d5-713c-bc4e-8ef936be2c62",
+        "01a22f1a-12d5-75bd-a13e-21fdcf8452a0"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d5-72e4-aba5-9eb1530d69e0",
+        "01a22f33-eaf4-7f7a-846f-91b3dd368034",
+        "01a22f33-eaf4-7689-ad7c-259c15b8681d"
+      ]
+    },
+    {
+      "id": "matches",
+      "name": "All matches",
+      "source": "matches.html",
+      "sample_keys": [
+        "01a22f1a-12d6-783b-82fb-51ec98a08782",
+        "01a22f1a-12d6-7887-a289-4bfb58e4a1b2",
+        "01a22f34-4348-7134-9522-63d996360fbb",
+        "01a22f1a-12d6-7c2b-8fcb-5fcae5a44c4e",
+        "01a22f1a-12d6-715a-9457-d13240240e24"
+      ],
+      "plan_subjects": [
+        "01a22f1a-12d5-72e4-aba5-9eb1530d69e0"
+      ]
+    }
+  ],
+  "assets": [
+    "basecoat-vega.cdn.min.css",
+    "screens.css"
+  ]
+}

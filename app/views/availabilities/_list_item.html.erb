@@ -1,0 +1,22 @@
+<%# locals: (availability:, dom_prefix: :list) %>
+<li id="<%= dom_id(availability, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-2">
+        <div>
+          <dt><%= Availability.human_attribute_name(:starts_at) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, availability, with: AvailabilityPolicy) %>
+          <%= link_to l(availability.starts_at, format: :long), availability_path(availability), class: "record-link" %>
+        <% else %>
+          <%= l(availability.starts_at, format: :long) %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Availability.human_attribute_name(:ends_at) %></dt>
+          <dd class="whitespace-pre-wrap"><%= l(availability.ends_at, format: :long) %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

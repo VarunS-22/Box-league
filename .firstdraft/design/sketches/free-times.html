@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My free times · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html" aria-current="page">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<div class="page-head">
+  <div><h1>My free times</h1><p>Add the times you could play. Whenever free times change, the app looks for someone in your box you haven't played yet who is free at an overlapping time for at least 45 minutes, and books your match at the start of the overlap. You book the court.</p></div>
+</div>
+<div class="grid-2">
+  <section class="card" data-sketch-key="free-time-list">
+    <header><h2>Coming up</h2></header>
+    <section>
+      <ul class="list">
+        <li class="row-link"><span><strong>Mon 7 Dec</strong> · 18:00 – 20:00<br><small>Matched: v <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span> at 18:30</small></span><span class="actions"><a class="btn" data-variant="ghost" data-size="sm" href="#">Edit</a></span></li>
+        <li class="row-link"><span><strong>Thu 10 Dec</strong> · 19:00 – 21:00<br><small>Not matched yet</small></span><span class="actions"><a class="btn" data-variant="ghost" data-size="sm" href="#">Edit</a></span></li>
+      </ul>
+    </section>
+  </section>
+  <section class="card" data-sketch-key="add-free-time">
+    <header><h2>Add a free time</h2></header>
+    <section>
+      <form class="form-stack" action="#">
+        <div><label class="label" for="from">From</label><input class="input" id="from" type="datetime-local" value="2026-12-14T18:00"></div>
+        <div><label class="label" for="until">Until</label><input class="input" id="until" type="datetime-local" value="2026-12-14T20:00"></div>
+        <div><button class="btn" type="submit">Add free time</button></div>
+      </form>
+    </section>
+  </section>
+</div>
+
+</main>
+</body>
+</html>

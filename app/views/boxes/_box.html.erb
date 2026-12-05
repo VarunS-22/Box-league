@@ -1,0 +1,41 @@
+<%# locals: (box:) %>
+<% descriptor = box.name %>
+<article id="<%= dom_id(box) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:administer?, current_account, with: PlayerPolicy) %>
+          <%= render "shared/ui/edit", url: edit_box_path(box), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:administer?, current_account, with: PlayerPolicy) %>
+          <%= render "shared/ui/destroy", url: box_path(box),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Box.human_attribute_name(:league) %></dt>
+        <dd class="whitespace-normal">
+      <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+        <% league = box.league %>
+        <% if league %>
+
+          <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+            <%= link_to league.name, league_path(league) %>
+          <% else %>
+            <%= league.name %>
+          <% end %>
+        <% end %>
+
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

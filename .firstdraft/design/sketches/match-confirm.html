@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Player v Priya Shah · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html" aria-current="page">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<p class="crumbs"><a href="league.html"><span data-plan-pointer="/application/development_data/9/fields/0/value/value">Nov–Dec '26 Box League</span></a> › <a href="box.html"><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></a> › Match</p>
+<div class="page-head">
+  <div><h1 class="vs"><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span></h1><p>Thu 26 Nov 2026 · 19:00</p></div>
+  <span class="badge" data-variant="destructive">Awaiting your confirmation</span>
+</div>
+<div class="state-flow" aria-label="Score steps"><span>Scheduled</span> → <span class="badge">Score entered, awaiting confirmation</span> → <span>Played</span></div>
+<section class="card" data-sketch-key="score-to-confirm">
+  <header><h2><span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span> entered this score</h2><p>Thu 26 Nov at 20:05. Check it, then confirm or reject.</p></header>
+  <section class="table-wrap">
+    <table class="table">
+      <thead><tr><th></th><th class="num">Game 1</th><th class="num">Game 2</th><th class="num">Game 3</th><th class="num">Game 4</th><th class="num">Game 5</th><th class="num">Games</th></tr></thead>
+      <tbody>
+        <tr><td><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span></td><td class="num">8</td><td class="num">11</td><td class="num">11</td><td class="num">6</td><td class="num">–</td><td class="num">1</td></tr>
+        <tr><td><strong><span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span></strong></td><td class="num">11</td><td class="num">13</td><td class="num">9</td><td class="num">11</td><td class="num">–</td><td class="num"><strong>3</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <footer class="actions">
+    <form action="#"><button class="btn" type="submit" data-sketch-key="confirm-score">Confirm score</button></form>
+    <form action="#"><button class="btn" data-variant="outline" type="submit" data-sketch-key="reject-score">Reject score</button></form>
+    <span class="note">Reject sends it back to Scheduled so the score can be corrected. <span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span> doesn't see these buttons.</span>
+  </footer>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<%# locals: (availability:, cancel_to:) %>
+<%= form_with model: availability,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: availability.errors,
+    field_ids: {starts_at: form.field_id(:starts_at), ends_at: form.field_id(:ends_at)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :starts_at do |aria| %>
+    <%= form.label :starts_at, class: "label" %>
+    <%= form.datetime_local_field :starts_at, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :ends_at do |aria| %>
+    <%= form.label :ends_at, class: "label" %>
+    <%= form.datetime_local_field :ends_at, required: true, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

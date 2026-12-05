@@ -1,0 +1,35 @@
+<%# locals: (match:, dom_prefix: :list) %>
+<li id="<%= dom_id(match, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= Match.human_attribute_name(:player_one) %></dt>
+          <dd class="whitespace-normal"><% player_one = match.player_one %>
+        <% if player_one %>
+          <%= player_one.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Match.human_attribute_name(:player_two) %></dt>
+          <dd class="whitespace-normal"><% player_two = match.player_two %>
+        <% if player_two %>
+          <%= player_two.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Match.human_attribute_name(:scheduled_at) %></dt>
+          <dd class="whitespace-pre-wrap"><%= (match.scheduled_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+        </div>
+        <div>
+          <dt><%= Match.human_attribute_name(:status) %></dt>
+          <dd class="whitespace-pre-wrap"><%= match.aasm(:status).human_state %></dd>
+        </div>
+      </dl>
+
+      <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+        <%= link_to t(".view"), match_path(match), class: "btn", data: {variant: "ghost", size: "sm"} %>
+      <% end %>
+    </section>
+  </div>
+</li>

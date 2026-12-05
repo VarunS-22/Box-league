@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standings · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html" aria-current="page">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<div class="page-head">
+  <div><h1>Standings</h1><p><span data-plan-pointer="/application/development_data/9/fields/0/value/value">Nov–Dec '26 Box League</span> · 3 points for a win, 1 for a loss. Level on points? Game difference decides. Only confirmed scores count.</p></div>
+  <form class="actions" action="#" data-sketch-key="box-picker">
+    <label class="label" for="box-pick">Box</label>
+    <select class="select" id="box-pick"><option selected>Box 1 (your box)</option><option>Box 2</option></select>
+  </form>
+</div>
+<section class="card" data-sketch-key="standings">
+  <header><h2><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></h2><p>2 of 6 matches played</p></header>
+  <section class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>Player</th><th class="num">Played</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Games</th><th class="num">+/−</th><th class="num">Points</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span></td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">3–0</td><td class="num">+3</td><td class="num"><strong>3</strong></td></tr>
+        <tr class="me"><td>2</td><td><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> (you)</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">3–1</td><td class="num">+2</td><td class="num"><strong>3</strong></td></tr>
+        <tr><td>3</td><td><span data-plan-pointer="/application/development_data/3/fields/0/value/value">Sam Okafor</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1–3</td><td class="num">−2</td><td class="num"><strong>1</strong></td></tr>
+        <tr><td>4</td><td><span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0–3</td><td class="num">−3</td><td class="num"><strong>1</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <footer><p class="note"><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span> isn't counted yet: Demo still has to confirm the score.</p></footer>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="hotwire-native:sr-only">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "matches/new_box_form", match: @match, cancel_to: box_matches_path(@box),
+        parent_record: @box, match_player_one_id_options: @match_player_one_id_options, match_player_two_id_options: @match_player_two_id_options, match_player_one_id_search_url: new_box_match_player_one_options_path(@box), match_player_two_id_search_url: new_box_match_player_two_options_path(@box) %>
+    </section>
+  </article>
+</section>

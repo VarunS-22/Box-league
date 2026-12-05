@@ -1,0 +1,13 @@
+<%
+  descriptor = if allowed_to?(:use_app?, current_account, with: PlayerPolicy)
+    @match.box.name
+  else
+    Match.model_name.human
+  end
+%>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "match", match: @match %>
+
+</section>

@@ -1,0 +1,143 @@
+<%# locals: (match:) %>
+<%
+  descriptor = if allowed_to?(:use_app?, current_account, with: PlayerPolicy)
+    match.box.name
+  else
+    Match.model_name.human
+  end
+%>
+<article id="<%= dom_id(match) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: matches_path, label: t(".back") %>
+
+        <% if allowed_to?(:update?, match, with: MatchPolicy) %>
+          <%= render "shared/ui/edit", url: edit_match_path(match), label: t(".edit_action") %>
+        <% end %>
+        <% if match.may_confirm_score? && allowed_to?(:confirm_score?, match, with: MatchPolicy) %>
+          <%= button_to t(".events.confirm_score"), confirm_score_match_path(match),
+            method: :patch, class: "btn" %>
+        <% end %>
+        <% if match.may_reject_score? && allowed_to?(:confirm_score?, match, with: MatchPolicy) %>
+          <%= button_to t(".events.reject_score"), reject_score_match_path(match),
+            method: :patch, class: "btn" %>
+        <% end %>
+        <% if match.may_cancel? && allowed_to?(:update?, match, with: MatchPolicy) %>
+          <%= button_to t(".events.cancel"), cancel_match_path(match),
+            method: :patch, class: "btn" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Match.human_attribute_name(:box) %></dt>
+        <dd class="whitespace-normal">
+      <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+        <% box = match.box %>
+        <% if box %>
+
+          <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+            <%= link_to box.name, box_path(box) %>
+          <% else %>
+            <%= box.name %>
+          <% end %>
+        <% end %>
+
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:player_one) %></dt>
+        <dd class="whitespace-normal">
+      <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+        <% player_one = match.player_one %>
+        <% if player_one %>
+          <%= player_one.name %>
+        <% end %>
+
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:player_two) %></dt>
+        <dd class="whitespace-normal">
+      <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+        <% player_two = match.player_two %>
+        <% if player_two %>
+          <%= player_two.name %>
+        <% end %>
+
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:scheduled_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (match.scheduled_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:status) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.aasm(:status).human_state %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:score_entered_by) %></dt>
+        <dd class="whitespace-normal">
+      <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+        <% score_entered_by = match.score_entered_by %>
+        <% if score_entered_by %>
+          <%= score_entered_by.name %>
+        <% end %>
+
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:score_entered_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (match.score_entered_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:score_confirmed_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (match.score_confirmed_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_1_player_one) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_1_player_one %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_1_player_two) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_1_player_two %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_2_player_one) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_2_player_one %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_2_player_two) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_2_player_two %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_3_player_one) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_3_player_one %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_3_player_two) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_3_player_two %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_4_player_one) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_4_player_one %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_4_player_two) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_4_player_two %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_5_player_one) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_5_player_one %></dd>
+      </div>
+      <div>
+        <dt><%= Match.human_attribute_name(:game_5_player_two) %></dt>
+        <dd class="whitespace-pre-wrap"><%= match.game_5_player_two %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

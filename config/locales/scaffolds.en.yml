@@ -1,0 +1,248 @@
+---
+en:
+  activerecord:
+    models:
+      player: Player
+      league: League
+      box: Box
+      membership: Box player
+      availability: Free slot
+      match: Match
+    attributes:
+      player:
+        name: Name
+        organiser: Organiser
+      league:
+        name: Name
+        starts_on: Starts on
+        ends_on: Ends on
+        match_format: Match format
+        boxes: Boxes
+      box:
+        name: Name
+        league: League
+        league_id: League
+        memberships: Players
+        matches: Matches
+      membership:
+        box: Box
+        box_id: Box
+        player: Player
+        player_id: Player
+      availability:
+        starts_at: From
+        ends_at: Until
+        player: Player
+        player_id: Player
+      match:
+        scheduled_at: Scheduled for
+        status: Status
+        score_entered_at: Score entered at
+        score_confirmed_at: Score confirmed at
+        game_1_player_one: Game 1 – Player 1
+        game_1_player_two: Game 1 – Player 2
+        game_2_player_one: Game 2 – Player 1
+        game_2_player_two: Game 2 – Player 2
+        game_3_player_one: Game 3 – Player 1
+        game_3_player_two: Game 3 – Player 2
+        game_4_player_one: Game 4 – Player 1
+        game_4_player_two: Game 4 – Player 2
+        game_5_player_one: Game 5 – Player 1
+        game_5_player_two: Game 5 – Player 2
+        status/scheduled: Scheduled
+        status/awaiting_confirmation: Score entered, awaiting confirmation
+        status/played: Played
+        status/cancelled: Cancelled
+        box: Box
+        box_id: Box
+        player_one: Player 1
+        player_one_id: Player 1
+        player_two: Player 2
+        player_two_id: Player 2
+        score_entered_by: Score entered by
+        score_entered_by_id: Score entered by
+  enums:
+    league:
+      match_format:
+        best_of_5: Best of 5 games
+        best_of_3: Best of 3 games
+  helpers:
+    submit:
+      league:
+        create: Create League
+        update: Update League
+      box:
+        create: Create Box
+        update: Update Box
+      availability:
+        create: Create Free slot
+        update: Update Free slot
+      match:
+        create: Create Match
+        update: Update Match
+  shared:
+    values:
+      missing: Not set
+    pagination:
+      label: Pagination
+      empty:
+        heading: That page is empty
+        body: Return to the first page to keep browsing this collection.
+        action: Back to the first page
+    cursor_pagination:
+      label: Pagination
+      next: Next page
+      next_aria: Next page of records
+  leagues:
+    index:
+      title: Leagues
+      heading: Leagues
+      empty: No leagues yet
+      new_action: Add League
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    league:
+      back: All leagues
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this League?
+      delete_description: Deleting this league also deletes its boxes. This action
+        cannot be undone.
+    new:
+      title: New League
+      heading: New League
+    edit:
+      title: Edit League
+      heading: Edit League
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    create:
+      success: League created.
+    update:
+      success: League updated.
+    destroy:
+      success: League “%{descriptor}” deleted.
+    boxes:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No boxes yet
+        add: Add %{entity}
+      new:
+        title: New Box
+        heading: New Box
+      create:
+        success: Box created.
+  boxes:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        undo:
+          memberships: Remove Box player
+        add: Add %{entity}
+    box:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Box?
+      delete_description: Deleting this box also deletes its players and matches.
+        This action cannot be undone.
+    edit:
+      title: Edit Box
+      heading: Edit Box
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Box updated.
+    destroy:
+      success: Box “%{descriptor}” deleted.
+    matches:
+      match:
+        view: View
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No matches yet
+        add: Add %{entity}
+      new:
+        title: New Match
+        heading: New Match
+      create:
+        success: Match created.
+    memberships:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        undo: Remove Box player
+  availabilities:
+    index:
+      title: Free slots
+      heading: Free slots
+      empty: No free slots yet
+      new_action: Add Free slot
+    show:
+      title: "%{descriptor}"
+    availability:
+      back: All free slots
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Free slot?
+    new:
+      title: New Free slot
+      heading: New Free slot
+    edit:
+      title: Edit Free slot
+      heading: Edit Free slot
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    create:
+      success: Free slot created.
+    update:
+      success: Free slot updated.
+    destroy:
+      success: Free slot deleted.
+  matches:
+    index:
+      title: Matches
+      heading: Matches
+      empty: No matches yet
+    show:
+      title: "%{descriptor}"
+    match:
+      back: All matches
+      edit_action: Edit
+      events:
+        confirm_score: Confirm score
+        reject_score: Reject score
+        cancel: Cancel
+    edit:
+      title: Edit Match
+      heading: Edit Match
+    edit_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    new_box_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Match updated.
+    confirm_score:
+      success: Status changed to Played.
+      refused: Confirm score is not available for this match in its current state.
+    reject_score:
+      success: Status changed to Scheduled.
+      refused: Reject score is not available for this match in its current state.
+    cancel:
+      success: Status changed to Cancelled.
+      refused: Cancel is not available for this match in its current state.
+    list_item:
+      view: View

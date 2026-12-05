@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matches · Box League</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="league.html">Box League</a>
+  <nav aria-label="Main"><a class="btn" data-variant="ghost" data-size="sm" href="league.html">Leagues</a><a class="btn" data-variant="ghost" data-size="sm" href="standings.html">Standings</a><a class="btn" data-variant="ghost" data-size="sm" href="matches.html" aria-current="page">Matches</a><a class="btn" data-variant="ghost" data-size="sm" href="free-times.html">My free times</a></nav>
+  <span class="who">Signed in as <span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> · Organiser</span>
+</header>
+<main>
+
+<div class="page-head"><div><h1>Matches</h1><p>Every match, earliest first. Unscheduled matches are at the end.</p></div></div>
+<section class="card" data-sketch-key="all-matches">
+  <section class="table-wrap">
+    <table class="table">
+      <thead><tr><th>When</th><th>Box</th><th>Players</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Thu 12 Nov · 19:00</td><td><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></td><td><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/3/fields/0/value/value">Sam Okafor</span></td><td><span class="badge" data-variant="secondary">Played</span></td></tr>
+        <tr><td>Wed 18 Nov · 18:00</td><td><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></td><td><span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span> v <span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span></td><td><span class="badge" data-variant="secondary">Played</span></td></tr>
+        <tr><td><a href="match-confirm.html">Thu 26 Nov · 19:00</a></td><td><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></td><td><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/2/fields/0/value/value">Priya Shah</span></td><td><span class="badge" data-variant="destructive">Awaiting confirmation</span></td></tr>
+        <tr><td><a href="match-scheduled.html">Mon 7 Dec · 18:30</a></td><td><span data-plan-pointer="/application/development_data/10/fields/0/value/value">Box 1</span></td><td><span data-plan-pointer="/application/development_data/0/fields/0/value/value">Demo Player</span> v <span data-plan-pointer="/application/development_data/1/fields/0/value/value">Alex Morgan</span></td><td><span class="badge" data-variant="outline">Scheduled</span></td></tr>
+        <tr><td>Not scheduled yet</td><td><span data-plan-pointer="/application/development_data/11/fields/0/value/value">Box 2</span></td><td><span data-plan-pointer="/application/development_data/4/fields/0/value/value">Jordan Lee</span> v <span data-plan-pointer="/application/development_data/5/fields/0/value/value">Maria Lopez</span></td><td><span class="badge" data-variant="outline">Scheduled</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

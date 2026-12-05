@@ -1,0 +1,5 @@
+<% if pagy.next %>
+  <nav aria-label="<%= t(".label") %>" class="pagination mt-8">
+    <%== pagy.next_tag(text: t(".next"), aria_label: t(".next_aria")) %>
+  </nav>
+<% end %>

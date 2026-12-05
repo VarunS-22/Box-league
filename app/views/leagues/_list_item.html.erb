@@ -1,0 +1,26 @@
+<%# locals: (league:, dom_prefix: :list) %>
+<li id="<%= dom_id(league, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= League.human_attribute_name(:name) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:use_app?, current_account, with: PlayerPolicy) %>
+          <%= link_to league.name, league_path(league), class: "record-link" %>
+        <% else %>
+          <%= league.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= League.human_attribute_name(:starts_on) %></dt>
+          <dd class="whitespace-pre-wrap"><%= l(league.starts_on, format: :long) %></dd>
+        </div>
+        <div>
+          <dt><%= League.human_attribute_name(:ends_on) %></dt>
+          <dd class="whitespace-pre-wrap"><%= l(league.ends_on, format: :long) %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

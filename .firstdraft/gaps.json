@@ -1,0 +1,121 @@
+{
+  "format": "firstdraft.foundation-gaps/2",
+  "source": {
+    "sha256": "b0e4db893a68a0593201d5095db7eedccd5ccf018c875db1e42ad343818047ff"
+  },
+  "project": {
+    "id": "01a22f2c-6a71-7523-adcc-97a756b8855c",
+    "graph_version": 8
+  },
+  "analysis": {
+    "release": "foundation-plan-rails/application-2026-12-01-json-3"
+  },
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-01-json-3",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "gaps": [
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/27",
+      "readable_path": "match.demo_v_sam",
+      "reason": "Required Field match.status has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "kind": "development_data_field_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/27/fields/1/value",
+      "readable_path": "match.demo_v_sam",
+      "reason": "Reaching the authored State Machine value fires match.status.submit_score, which First Draft did not write.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/28",
+      "readable_path": "match.alex_v_priya",
+      "reason": "Required Field match.status has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "kind": "development_data_field_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/28/fields/1/value",
+      "readable_path": "match.alex_v_priya",
+      "reason": "Reaching the authored State Machine value fires match.status.submit_score, which First Draft did not write.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/31",
+      "readable_path": "match.demo_v_priya",
+      "reason": "Required Field match.status has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "kind": "development_data_field_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/31/fields/1/value",
+      "readable_path": "match.demo_v_priya",
+      "reason": "Reaching the authored State Machine value fires match.status.submit_score, which First Draft did not write.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.state_transition_control.not_generated",
+      "kind": "state_transition_control",
+      "status": "not_generated",
+      "pointer": "/application/entities/5/fields/1/settings/transitions/0",
+      "readable_path": "match.status.submit_score",
+      "reason": "First Draft did not write the submit_score event, and it generates a button only for an event it wrote, so the transition's authorization generates none.",
+      "consequence": "A record changes state through `Match#submit_score!` only when code the application's owner adds calls it: a button with its route and controller action, or another caller such as a job."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.state_transition_effect.not_generated",
+      "kind": "state_transition_effect",
+      "status": "not_generated",
+      "pointer": "/application/entities/5/fields/1/settings/transitions/0/effects/0",
+      "readable_path": "match.status.submit_score/effects/0",
+      "reason": "match.status.submit_score is marked owner, so application code writes the event and this effect.",
+      "consequence": "The generated application does not apply this effect."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.ordering.not_generated",
+      "kind": "ordering",
+      "status": "not_generated",
+      "pointer": "/application/entities/5/orderings/0",
+      "readable_path": "match.by_time",
+      "reason": "This named Ordering is outside the current simple indexed-scope release.",
+      "consequence": "`Match.by_time` raises NotImplementedError until it is written, and no database index is emitted for it. Pages that call it raise until then, and the specs that request those pages fail."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.ordering.not_generated",
+      "kind": "ordering",
+      "status": "not_generated",
+      "pointer": "/application/entities/5/scaffold/index/ordering",
+      "readable_path": "match.scaffold.index.ordering",
+      "reason": "The selected named Ordering has no target scope lowering.",
+      "consequence": "This surface calls `Match.by_time`, which raises NotImplementedError until it is written.",
+      "cause": "/application/entities/5/orderings/0"
+    }
+  ]
+}

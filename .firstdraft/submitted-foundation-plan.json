@@ -1,0 +1,2785 @@
+{
+  "format": "firstdraft.foundation-plan.sketch/0.24",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "application": {
+    "key": "box_league",
+    "name": "Box League",
+    "description": "A squash box league for a local club: members join their box for the current league, enter the times they are free, get paired for matches, and enter scores.",
+    "topics": [
+      {
+        "name": "Leagues, their boxes, and who plays in each box",
+        "entities": [
+          "league",
+          "box",
+          "membership"
+        ]
+      },
+      {
+        "name": "Players, the times they are free, and their matches",
+        "entities": [
+          "player",
+          "availability",
+          "match"
+        ]
+      }
+    ],
+    "home_index": "league",
+    "native": {},
+    "delivery": {},
+    "appearance": {
+      "theme": "auto"
+    },
+    "entities": [
+      {
+        "subject_uuid": "01a22f1a-12d3-7569-8761-ec85ea46288f",
+        "key": "player",
+        "name": "Player",
+        "icon": "person",
+        "primary_descriptor": {
+          "field": "player.name"
+        },
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "name": "Email"
+            }
+          ],
+          "sign_in_methods": [
+            {
+              "kind": "password"
+            }
+          ],
+          "registration": {
+            "mode": "self_service",
+            "inputs": [
+              {
+                "field": "player.name",
+                "required": true
+              }
+            ]
+          },
+          "recovery": {
+            "kind": "password_reset"
+          },
+          "lockout": {}
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22f1a-12d4-7c61-80cd-5388c66be0ea",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true,
+            "normalizations": [
+              "collapse_whitespace",
+              "blank_to_null"
+            ]
+          },
+          {
+            "subject_uuid": "01a22f2f-28f0-7ee0-b770-d98ba20096e8",
+            "key": "organiser",
+            "name": "Organiser",
+            "type": "boolean",
+            "required": true,
+            "default": {
+              "kind": "literal",
+              "value": false
+            }
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22f1a-12d4-713e-b066-ddbed672b6ba",
+            "key": "read_self",
+            "operation": "read",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "record": "current"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-7922-9482-0383d68fc92f",
+            "key": "update_self",
+            "operation": "update",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "record": "current"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-70b7-8db6-94072f82ea11",
+            "key": "signed_in",
+            "operation": "use_app",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "record": "current"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          {
+            "subject_uuid": "01a22f2f-28f1-7495-b6e5-d7070b921d17",
+            "key": "organisers_only",
+            "operation": "administer",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "field": "player.organiser"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "literal",
+                "value": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d4-7462-ab84-09ad690c2a20",
+        "key": "league",
+        "name": "League",
+        "icon": "calendar",
+        "primary_descriptor": {
+          "field": "league.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22f1a-12d4-71c8-96c1-883066945efe",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true,
+            "normalizations": [
+              "collapse_whitespace",
+              "blank_to_null"
+            ]
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-7965-93b3-0bde4b221e9d",
+            "key": "starts_on",
+            "name": "Starts on",
+            "type": "date",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-7070-817b-0dc95baf86c4",
+            "key": "ends_on",
+            "name": "Ends on",
+            "type": "date",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a2483b-efa8-7dfd-a9b3-8c08bd21b759",
+            "key": "match_format",
+            "name": "Match format",
+            "type": "enum",
+            "required": true,
+            "settings": {
+              "values": [
+                {
+                  "subject_uuid": "01a2483b-efa9-7122-91f4-a7deb9e3620e",
+                  "key": "best_of_5",
+                  "name": "Best of 5 games"
+                },
+                {
+                  "subject_uuid": "01a2483b-efa9-7069-be9a-6840505b636d",
+                  "key": "best_of_3",
+                  "name": "Best of 3 games"
+                }
+              ]
+            },
+            "default": {
+              "kind": "literal",
+              "value": "best_of_5"
+            }
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22f1a-12d4-71e4-8f09-87dcb2e855d7",
+            "key": "boxes",
+            "kind": "direct",
+            "name": "Boxes",
+            "reference": "box.league",
+            "side": "referenced"
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22f1a-12d4-7910-8d0e-4265f50ce3e6",
+            "key": "newest_first",
+            "terms": [
+              {
+                "field": "league.starts_on",
+                "direction": "descending"
+              },
+              {
+                "system_field": "id",
+                "direction": "descending"
+              }
+            ]
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22f1a-12d4-7eee-a975-8c6a9939e7fe",
+            "key": "ends_after_start",
+            "kind": "comparison",
+            "left": {
+              "target": {
+                "field": "league.ends_on"
+              }
+            },
+            "comparisons": [
+              {
+                "operator": "greater_than_or_equal_to",
+                "right": {
+                  "target": {
+                    "field": "league.starts_on"
+                  }
+                }
+              }
+            ],
+            "error_target": {
+              "field": "league.ends_on"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "new",
+            "create",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "index": {
+            "authorization": {
+              "policy": "player.signed_in",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "ordering": "league.newest_first",
+            "pagination": "cursor",
+            "projection": [
+              {
+                "field": "league.name"
+              },
+              {
+                "field": "league.starts_on"
+              },
+              {
+                "field": "league.ends_on"
+              }
+            ]
+          },
+          "show": {
+            "authorization": {
+              "policy": "player.signed_in",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "projection": [
+              {
+                "field": "league.name"
+              },
+              {
+                "field": "league.starts_on"
+              },
+              {
+                "field": "league.ends_on"
+              },
+              {
+                "field": "league.match_format"
+              },
+              {
+                "association": "league.boxes",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                },
+                "projection": [
+                  {
+                    "field": "box.name"
+                  }
+                ],
+                "create_form": {}
+              }
+            ]
+          },
+          "create": {
+            "inputs": [
+              {
+                "field": "league.name"
+              },
+              {
+                "field": "league.starts_on"
+              },
+              {
+                "field": "league.ends_on"
+              },
+              {
+                "field": "league.match_format"
+              }
+            ],
+            "authorization": {
+              "policy": "player.organisers_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          "update": {
+            "inputs": [
+              {
+                "field": "league.name"
+              },
+              {
+                "field": "league.starts_on"
+              },
+              {
+                "field": "league.ends_on"
+              },
+              {
+                "field": "league.match_format"
+              }
+            ],
+            "authorization": {
+              "policy": "player.organisers_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "player.organisers_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d4-7c5b-8a68-7fe404164892",
+        "key": "box",
+        "name": "Box",
+        "icon": "grid",
+        "primary_descriptor": {
+          "field": "box.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22f1a-12d4-747f-af86-02c233caf17b",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true,
+            "normalizations": [
+              "collapse_whitespace",
+              "blank_to_null"
+            ]
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22f1a-12d4-7fa6-9505-bd261be8c697",
+            "key": "league",
+            "name": "League",
+            "targets": [
+              "league"
+            ],
+            "required": true,
+            "one_to_one": false,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22f1a-12d4-7e7a-b3d5-122c6bfdac3a",
+            "key": "memberships",
+            "kind": "direct",
+            "name": "Players",
+            "reference": "membership.box",
+            "side": "referenced"
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-759b-9026-3d07ff961d5d",
+            "key": "matches",
+            "kind": "direct",
+            "name": "Matches",
+            "reference": "match.box",
+            "side": "referenced"
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22f1a-12d4-775a-8578-9939bdd5861b",
+            "key": "unique_name_in_league",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "reference": "box.league"
+              },
+              {
+                "field": "box.name"
+              }
+            ],
+            "nulls": "distinct",
+            "error_target": {
+              "field": "box.name"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "player.signed_in",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "projection": [
+              {
+                "field": "box.name"
+              },
+              {
+                "association": "box.league",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "association": "box.memberships",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                },
+                "create_form": {}
+              },
+              {
+                "association": "box.matches",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                },
+                "projection": [
+                  {
+                    "association": "match.player_one",
+                    "authorization": "public"
+                  },
+                  {
+                    "association": "match.player_two",
+                    "authorization": "public"
+                  },
+                  {
+                    "field": "match.scheduled_at"
+                  },
+                  {
+                    "field": "match.status"
+                  }
+                ],
+                "create_form": {}
+              }
+            ]
+          },
+          "create": {
+            "inputs": [
+              {
+                "field": "box.name"
+              }
+            ],
+            "authorization": {
+              "policy": "player.organisers_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          "update": {
+            "inputs": [
+              {
+                "field": "box.name"
+              }
+            ],
+            "authorization": {
+              "policy": "player.organisers_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "player.organisers_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d4-7a8e-b288-397aa946cc54",
+        "key": "membership",
+        "name": "Box player",
+        "icon": "people",
+        "primary_descriptor": {
+          "association": "membership.player"
+        },
+        "references": [
+          {
+            "subject_uuid": "01a22f1a-12d4-701c-9d7d-b2bcb3c49cf6",
+            "key": "box",
+            "name": "Box",
+            "targets": [
+              "box"
+            ],
+            "required": true,
+            "one_to_one": false,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-7159-8806-c1bb91e2bb27",
+            "key": "player",
+            "name": "Player",
+            "targets": [
+              "player"
+            ],
+            "required": true,
+            "one_to_one": false,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22f1a-12d4-764d-be23-9f4f621601e7",
+            "key": "once_per_box",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "reference": "membership.box"
+              },
+              {
+                "reference": "membership.player"
+              }
+            ],
+            "nulls": "distinct",
+            "error_target": {
+              "reference": "membership.player"
+            }
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22f1a-12d4-74fa-a730-ac7ffbd5f1a7",
+            "key": "manage_own",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "association": "membership.player"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "destroy"
+          ],
+          "create": {
+            "bindings": [
+              {
+                "reference": "membership.player",
+                "value": {
+                  "kind": "environment",
+                  "name": "current_account"
+                }
+              }
+            ],
+            "authorization": {
+              "policy": "membership.manage_own"
+            }
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "membership.manage_own"
+            },
+            "return_to": {
+              "kind": "resource",
+              "entity": "box",
+              "route": "show",
+              "record": {
+                "from": "mutation_record",
+                "through": [
+                  {
+                    "association": "membership.box"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d4-7f4e-98a3-f87882d65407",
+        "key": "availability",
+        "name": "Free slot",
+        "icon": "clock",
+        "primary_descriptor": {
+          "field": "availability.starts_at"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22f1a-12d4-7295-a4ad-d814b4cf7def",
+            "key": "starts_at",
+            "name": "From",
+            "type": "datetime",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-7e00-ab52-958dcb9cf3c8",
+            "key": "ends_at",
+            "name": "Until",
+            "type": "datetime",
+            "required": true
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22f1a-12d4-7caa-a223-ca3e51a1cb85",
+            "key": "player",
+            "name": "Player",
+            "targets": [
+              "player"
+            ],
+            "required": true,
+            "one_to_one": false,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22f1a-12d4-726a-b124-d3276a92e0aa",
+            "key": "soonest_first",
+            "terms": [
+              {
+                "field": "availability.starts_at",
+                "direction": "ascending"
+              },
+              {
+                "system_field": "id",
+                "direction": "ascending"
+              }
+            ]
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22f1a-12d4-774f-b62f-226c143549b0",
+            "key": "ends_after_start",
+            "kind": "comparison",
+            "left": {
+              "target": {
+                "field": "availability.ends_at"
+              }
+            },
+            "comparisons": [
+              {
+                "operator": "greater_than",
+                "right": {
+                  "target": {
+                    "field": "availability.starts_at"
+                  }
+                }
+              }
+            ],
+            "error_target": {
+              "field": "availability.ends_at"
+            }
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22f1a-12d4-73e7-97f0-4721d4bd1154",
+            "key": "read_own",
+            "operation": "read",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "association": "availability.player"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          {
+            "subject_uuid": "01a22f1a-12d4-71aa-a8ef-dd37007d2549",
+            "key": "manage_own",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "association": "availability.player"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "new",
+            "create",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "index": {
+            "authorization": {
+              "policy": "availability.read_own"
+            },
+            "ordering": "availability.soonest_first",
+            "pagination": "cursor",
+            "projection": [
+              {
+                "field": "availability.starts_at"
+              },
+              {
+                "field": "availability.ends_at"
+              }
+            ]
+          },
+          "show": {
+            "authorization": {
+              "policy": "availability.read_own"
+            },
+            "projection": [
+              {
+                "field": "availability.starts_at"
+              },
+              {
+                "field": "availability.ends_at"
+              }
+            ]
+          },
+          "create": {
+            "inputs": [
+              {
+                "field": "availability.starts_at"
+              },
+              {
+                "field": "availability.ends_at"
+              }
+            ],
+            "bindings": [
+              {
+                "reference": "availability.player",
+                "value": {
+                  "kind": "environment",
+                  "name": "current_account"
+                }
+              }
+            ],
+            "authorization": {
+              "policy": "availability.manage_own"
+            }
+          },
+          "update": {
+            "inputs": [
+              {
+                "field": "availability.starts_at"
+              },
+              {
+                "field": "availability.ends_at"
+              }
+            ],
+            "authorization": {
+              "policy": "availability.manage_own"
+            }
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "availability.manage_own"
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-72e4-aba5-9eb1530d69e0",
+        "key": "match",
+        "name": "Match",
+        "icon": "star",
+        "primary_descriptor": {
+          "association": "match.box"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22f1a-12d5-7276-87ee-9558493d30a4",
+            "key": "scheduled_at",
+            "name": "Scheduled for",
+            "type": "datetime",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-776c-8a6e-922b134e3e0a",
+            "key": "status",
+            "name": "Status",
+            "type": "state_machine",
+            "required": true,
+            "settings": {
+              "initial_state": "scheduled",
+              "states": [
+                {
+                  "subject_uuid": "01a22f1a-12d5-7e78-89ef-37bca41a1443",
+                  "key": "scheduled",
+                  "name": "Scheduled"
+                },
+                {
+                  "subject_uuid": "01a22f33-eaf4-7dd2-926a-4ab4b6e3691c",
+                  "key": "awaiting_confirmation",
+                  "name": "Score entered, awaiting confirmation"
+                },
+                {
+                  "subject_uuid": "01a22f1a-12d5-7dda-be48-0e3faf36f6b2",
+                  "key": "played",
+                  "name": "Played"
+                },
+                {
+                  "subject_uuid": "01a22f1a-12d5-7c57-925f-678c60f7ba8c",
+                  "key": "cancelled",
+                  "name": "Cancelled"
+                }
+              ],
+              "transitions": [
+                {
+                  "subject_uuid": "01a22f33-eaf4-73fa-8bb9-8774f013ac93",
+                  "key": "submit_score",
+                  "from": [
+                    "scheduled"
+                  ],
+                  "to": "awaiting_confirmation",
+                  "authorization": {
+                    "policy": "match.enter_score"
+                  },
+                  "owner": {
+                    "description": "Records the player who pressed it as Score entered by. Allowed only when the score is a finished match under the League's Match format: one player has won 2 games (Best of 3 games) or 3 games (Best of 5 games), and every game passes the squash scoring rule."
+                  },
+                  "effects": [
+                    {
+                      "kind": "set_field",
+                      "field": "match.score_entered_at",
+                      "value": {
+                        "kind": "environment",
+                        "name": "current_time"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "subject_uuid": "01a22f33-eaf4-7f7a-846f-91b3dd368034",
+                  "key": "confirm_score",
+                  "from": [
+                    "awaiting_confirmation"
+                  ],
+                  "to": "played",
+                  "authorization": {
+                    "policy": "match.opponent_of_score_entry"
+                  },
+                  "effects": [
+                    {
+                      "kind": "set_field",
+                      "field": "match.score_confirmed_at",
+                      "value": {
+                        "kind": "environment",
+                        "name": "current_time"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "subject_uuid": "01a22f33-eaf4-7689-ad7c-259c15b8681d",
+                  "key": "reject_score",
+                  "from": [
+                    "awaiting_confirmation"
+                  ],
+                  "to": "scheduled",
+                  "authorization": {
+                    "policy": "match.opponent_of_score_entry"
+                  },
+                  "effects": [
+                    {
+                      "kind": "set_field",
+                      "field": "match.score_entered_at",
+                      "value": {
+                        "kind": "literal",
+                        "value": null
+                      }
+                    }
+                  ]
+                },
+                {
+                  "subject_uuid": "01a22f33-eaf4-7a67-9abc-228b552a61b8",
+                  "key": "cancel",
+                  "from": [
+                    "scheduled"
+                  ],
+                  "to": "cancelled",
+                  "authorization": {
+                    "policy": "match.enter_score"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a22f33-eaf4-7926-8bb2-cb2f7b08db84",
+            "key": "score_entered_at",
+            "name": "Score entered at",
+            "type": "datetime",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22f33-eaf4-789d-bf1b-19ed64a9d4b6",
+            "key": "score_confirmed_at",
+            "name": "Score confirmed at",
+            "type": "datetime",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-7b7d-b38c-ca59063f87df",
+            "key": "game_1_player_one",
+            "name": "Game 1 – Player 1",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22f1a-12d5-78d4-b46d-1e65cbda1818",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-70a7-bc7f-f7654cf57a75",
+            "key": "game_1_player_two",
+            "name": "Game 1 – Player 2",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22f1a-12d5-78aa-8f0f-6b2c3d5ed746",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-761a-892a-0edfd8ef2ba5",
+            "key": "game_2_player_one",
+            "name": "Game 2 – Player 1",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22f1a-12d5-709b-8da0-f2b1040e9f98",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-76b1-953a-bbe05ec2a14a",
+            "key": "game_2_player_two",
+            "name": "Game 2 – Player 2",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22f1a-12d5-7b62-9bc2-0a236f144440",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-75f5-81c8-08e05ae875f5",
+            "key": "game_3_player_one",
+            "name": "Game 3 – Player 1",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22f1a-12d5-79c0-b34f-d6c4382cdb8d",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-737a-802a-b2e0d5a15520",
+            "key": "game_3_player_two",
+            "name": "Game 3 – Player 2",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22f1a-12d5-75e9-bcf9-412512f714ce",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a2483b-efa9-7947-85b4-72dc12911158",
+            "key": "game_4_player_one",
+            "name": "Game 4 – Player 1",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a2483b-efa9-73f9-a1d5-4843b6f45a8e",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a2483b-efa9-7c5c-8465-d88e80306538",
+            "key": "game_4_player_two",
+            "name": "Game 4 – Player 2",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a2483b-efa9-701f-a67e-7546147b2c49",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a2483b-efa9-704d-97b7-de66d0a51c56",
+            "key": "game_5_player_one",
+            "name": "Game 5 – Player 1",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a2483b-efa9-7f08-87d5-ca093a569198",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a2483b-efa9-76ff-a2da-b9356a88951d",
+            "key": "game_5_player_two",
+            "name": "Game 5 – Player 2",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a2483b-efa9-7d43-8e91-b36816843e57",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22f1a-12d5-7453-8588-84fb4cea152a",
+            "key": "box",
+            "name": "Box",
+            "targets": [
+              "box"
+            ],
+            "required": true,
+            "one_to_one": false,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-7f9c-920a-08e87147802f",
+            "key": "player_one",
+            "name": "Player 1",
+            "targets": [
+              "player"
+            ],
+            "required": true,
+            "one_to_one": false,
+            "on_referenced_deleted": "restrict"
+          },
+          {
+            "subject_uuid": "01a22f1a-12d5-7bd2-ab66-bd4093e82ff3",
+            "key": "player_two",
+            "name": "Player 2",
+            "targets": [
+              "player"
+            ],
+            "required": true,
+            "one_to_one": false,
+            "on_referenced_deleted": "restrict"
+          },
+          {
+            "subject_uuid": "01a22f33-eaf4-7249-ae2c-c2f5fa3893da",
+            "key": "score_entered_by",
+            "name": "Score entered by",
+            "targets": [
+              "player"
+            ],
+            "required": false,
+            "one_to_one": false,
+            "on_referenced_deleted": "nullify_reference"
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22f1a-12d5-736d-9c40-055c8b5bb2d4",
+            "key": "by_time",
+            "terms": [
+              {
+                "field": "match.scheduled_at",
+                "direction": "ascending",
+                "nulls": "last"
+              },
+              {
+                "system_field": "id",
+                "direction": "ascending"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22f1a-12d5-71a0-b619-1f11f47bad36",
+            "key": "enter_score",
+            "operation": "update",
+            "allow_when": {
+              "kind": "and",
+              "expressions": [
+                {
+                  "kind": "or",
+                  "expressions": [
+                    {
+                      "kind": "comparison",
+                      "left": {
+                        "target": {
+                          "association": "match.player_one"
+                        }
+                      },
+                      "operator": "equals",
+                      "right": {
+                        "kind": "environment",
+                        "name": "current_account"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "left": {
+                        "target": {
+                          "association": "match.player_two"
+                        }
+                      },
+                      "operator": "equals",
+                      "right": {
+                        "kind": "environment",
+                        "name": "current_account"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "comparison",
+                  "left": {
+                    "target": {
+                      "field": "match.status"
+                    }
+                  },
+                  "operator": "equals",
+                  "right": {
+                    "kind": "literal",
+                    "value": "scheduled"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a22f33-eaf4-7923-88d5-18399fdc75bf",
+            "key": "opponent_of_score_entry",
+            "operation": "confirm_score",
+            "allow_when": {
+              "kind": "and",
+              "expressions": [
+                {
+                  "kind": "or",
+                  "expressions": [
+                    {
+                      "kind": "comparison",
+                      "left": {
+                        "target": {
+                          "association": "match.player_one"
+                        }
+                      },
+                      "operator": "equals",
+                      "right": {
+                        "kind": "environment",
+                        "name": "current_account"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "left": {
+                        "target": {
+                          "association": "match.player_two"
+                        }
+                      },
+                      "operator": "equals",
+                      "right": {
+                        "kind": "environment",
+                        "name": "current_account"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "not",
+                  "expression": {
+                    "kind": "comparison",
+                    "left": {
+                      "target": {
+                        "association": "match.score_entered_by"
+                      }
+                    },
+                    "operator": "equals",
+                    "right": {
+                      "kind": "environment",
+                      "name": "current_account"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "edit",
+            "update"
+          ],
+          "index": {
+            "authorization": {
+              "policy": "player.signed_in",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "ordering": "match.by_time",
+            "pagination": "cursor",
+            "projection": [
+              {
+                "association": "match.box",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "association": "match.player_one",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "association": "match.player_two",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "field": "match.scheduled_at"
+              },
+              {
+                "field": "match.status"
+              }
+            ]
+          },
+          "show": {
+            "authorization": {
+              "policy": "player.signed_in",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "projection": [
+              {
+                "association": "match.box",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "association": "match.player_one",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "association": "match.player_two",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "field": "match.scheduled_at"
+              },
+              {
+                "field": "match.status"
+              },
+              {
+                "association": "match.score_entered_by",
+                "authorization": {
+                  "policy": "player.signed_in",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  }
+                }
+              },
+              {
+                "field": "match.score_entered_at"
+              },
+              {
+                "field": "match.score_confirmed_at"
+              },
+              {
+                "field": "match.game_1_player_one"
+              },
+              {
+                "field": "match.game_1_player_two"
+              },
+              {
+                "field": "match.game_2_player_one"
+              },
+              {
+                "field": "match.game_2_player_two"
+              },
+              {
+                "field": "match.game_3_player_one"
+              },
+              {
+                "field": "match.game_3_player_two"
+              },
+              {
+                "field": "match.game_4_player_one"
+              },
+              {
+                "field": "match.game_4_player_two"
+              },
+              {
+                "field": "match.game_5_player_one"
+              },
+              {
+                "field": "match.game_5_player_two"
+              }
+            ]
+          },
+          "create": {
+            "inputs": [
+              {
+                "association": "match.player_one"
+              },
+              {
+                "association": "match.player_two"
+              },
+              {
+                "field": "match.scheduled_at"
+              }
+            ],
+            "authorization": {
+              "policy": "player.organisers_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          "update": {
+            "inputs": [
+              {
+                "field": "match.scheduled_at"
+              },
+              {
+                "field": "match.game_1_player_one"
+              },
+              {
+                "field": "match.game_1_player_two"
+              },
+              {
+                "field": "match.game_2_player_one"
+              },
+              {
+                "field": "match.game_2_player_two"
+              },
+              {
+                "field": "match.game_3_player_one"
+              },
+              {
+                "field": "match.game_3_player_two"
+              },
+              {
+                "field": "match.game_4_player_one"
+              },
+              {
+                "field": "match.game_4_player_two"
+              },
+              {
+                "field": "match.game_5_player_one"
+              },
+              {
+                "field": "match.game_5_player_two"
+              }
+            ],
+            "authorization": {
+              "policy": "match.enter_score"
+            }
+          }
+        },
+        "validations": [
+          {
+            "subject_uuid": "01a2483b-efa9-770f-af7e-6c936f41890b",
+            "key": "squash_score",
+            "owner": {
+              "description": "Every game entered is a finished squash game: the winner has at least 11 points and wins by 2 or more, and a game that goes past 11 ends exactly 2 apart (11–9, 12–10 and 14–12 are valid; 11–10, 10–8 and 14–10 are not). Games are entered in order with no gaps, and no game is entered after one player has already won the match: 2 games in a League set to Best of 3 games, 3 games in Best of 5 games."
+            }
+          }
+        ]
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a22f1a-12d5-713c-bc4e-8ef936be2c62",
+        "key": "demo",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Demo Player"
+            }
+          },
+          {
+            "field": "player.organiser",
+            "value": {
+              "kind": "literal",
+              "value": true
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "demo@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7571-980c-b8342d8af0a8",
+        "key": "alex",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Alex Morgan"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "alex@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-75bd-a13e-21fdcf8452a0",
+        "key": "priya",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Priya Shah"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "priya@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-703d-ac31-0dcd0797a298",
+        "key": "sam",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Sam Okafor"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "sam@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7f68-8d3a-2a19bb08842c",
+        "key": "jordan",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Jordan Lee"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "jordan@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7ae0-94b8-52c652e7498e",
+        "key": "maria",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Maria Lopez"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "maria@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-710e-94a2-baf2e19a0a58",
+        "key": "tom",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Tom Becker"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "tom@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7c95-9911-984067a2fbc6",
+        "key": "keiko",
+        "entity": "player",
+        "fields": [
+          {
+            "field": "player.name",
+            "value": {
+              "kind": "literal",
+              "value": "Keiko Tanaka"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "keiko@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "password"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-70de-bac7-42047f547c46",
+        "key": "sep_oct_26",
+        "entity": "league",
+        "fields": [
+          {
+            "field": "league.name",
+            "value": {
+              "kind": "literal",
+              "value": "Sep–Oct '26 Box League"
+            }
+          },
+          {
+            "field": "league.starts_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-09-01"
+            }
+          },
+          {
+            "field": "league.ends_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-10-31"
+            }
+          },
+          {
+            "field": "league.match_format",
+            "value": {
+              "kind": "literal",
+              "value": "best_of_3"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7eb6-96d6-ebb57256ef69",
+        "key": "nov_dec_26",
+        "entity": "league",
+        "fields": [
+          {
+            "field": "league.name",
+            "value": {
+              "kind": "literal",
+              "value": "Nov–Dec '26 Box League"
+            }
+          },
+          {
+            "field": "league.starts_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-01"
+            }
+          },
+          {
+            "field": "league.ends_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-31"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7c40-b136-3e1c3a327a34",
+        "key": "box_1",
+        "entity": "box",
+        "fields": [
+          {
+            "field": "box.name",
+            "value": {
+              "kind": "literal",
+              "value": "Box 1"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "box.league",
+            "value": {
+              "kind": "reference_record",
+              "record": "league.nov_dec_26"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7c1c-ab3a-6cbb6900fb6f",
+        "key": "box_2",
+        "entity": "box",
+        "fields": [
+          {
+            "field": "box.name",
+            "value": {
+              "kind": "literal",
+              "value": "Box 2"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "box.league",
+            "value": {
+              "kind": "reference_record",
+              "record": "league.nov_dec_26"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7577-836b-5db206dde9a1",
+        "key": "old_box_1",
+        "entity": "box",
+        "fields": [
+          {
+            "field": "box.name",
+            "value": {
+              "kind": "literal",
+              "value": "Box 1"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "box.league",
+            "value": {
+              "kind": "reference_record",
+              "record": "league.sep_oct_26"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-775d-93fb-d17f32fe7146",
+        "key": "demo_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.demo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-71c7-bb14-c14f8ec80fa9",
+        "key": "alex_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.alex"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7479-820c-57caa71f140c",
+        "key": "priya_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.priya"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7f30-ae4c-0fc5f2db8fb7",
+        "key": "sam_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.sam"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7367-b767-094ba4510f70",
+        "key": "jordan_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_2"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.jordan"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7fe4-b47f-e40af178ad79",
+        "key": "maria_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_2"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.maria"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-790a-98a9-0ac58b4711b3",
+        "key": "tom_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_2"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.tom"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7044-966e-0ea05f16c0cb",
+        "key": "keiko_in_box",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_2"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.keiko"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-7ec0-9700-716a3eb1c382",
+        "key": "demo_old",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.old_box_1"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.demo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-706f-a1c6-93a4ee263117",
+        "key": "alex_old",
+        "entity": "membership",
+        "references": [
+          {
+            "reference": "membership.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.old_box_1"
+            }
+          },
+          {
+            "reference": "membership.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.alex"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-71a9-89b1-20eb56c39c90",
+        "key": "demo_mon",
+        "entity": "availability",
+        "fields": [
+          {
+            "field": "availability.starts_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-07T18:00:00Z"
+            }
+          },
+          {
+            "field": "availability.ends_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-07T20:00:00Z"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "availability.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.demo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d5-75d8-b6d8-eab0a01f8c1b",
+        "key": "demo_thu",
+        "entity": "availability",
+        "fields": [
+          {
+            "field": "availability.starts_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-10T19:00:00Z"
+            }
+          },
+          {
+            "field": "availability.ends_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-10T21:00:00Z"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "availability.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.demo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d6-7c6b-b9ed-143aa7eaa179",
+        "key": "alex_mon",
+        "entity": "availability",
+        "fields": [
+          {
+            "field": "availability.starts_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-07T18:30:00Z"
+            }
+          },
+          {
+            "field": "availability.ends_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-07T21:00:00Z"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "availability.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.alex"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d6-7984-8878-6eb3662fc877",
+        "key": "priya_thu",
+        "entity": "availability",
+        "fields": [
+          {
+            "field": "availability.starts_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-10T19:00:00Z"
+            }
+          },
+          {
+            "field": "availability.ends_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-10T20:00:00Z"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "availability.player",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.priya"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d6-783b-82fb-51ec98a08782",
+        "key": "demo_v_sam",
+        "entity": "match",
+        "fields": [
+          {
+            "field": "match.scheduled_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-12T19:00:00Z"
+            }
+          },
+          {
+            "field": "match.status",
+            "value": {
+              "kind": "literal",
+              "value": "played"
+            }
+          },
+          {
+            "field": "match.game_1_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_1_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 7
+            }
+          },
+          {
+            "field": "match.game_2_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 9
+            }
+          },
+          {
+            "field": "match.game_2_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_3_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 12
+            }
+          },
+          {
+            "field": "match.game_3_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 10
+            }
+          },
+          {
+            "field": "match.game_4_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_4_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 8
+            }
+          },
+          {
+            "field": "match.score_entered_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-12T20:00:00Z"
+            }
+          },
+          {
+            "field": "match.score_confirmed_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-13T08:30:00Z"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "match.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "match.player_one",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.demo"
+            }
+          },
+          {
+            "reference": "match.player_two",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.sam"
+            }
+          },
+          {
+            "reference": "match.score_entered_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.sam"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d6-7887-a289-4bfb58e4a1b2",
+        "key": "alex_v_priya",
+        "entity": "match",
+        "fields": [
+          {
+            "field": "match.scheduled_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-18T18:00:00Z"
+            }
+          },
+          {
+            "field": "match.status",
+            "value": {
+              "kind": "literal",
+              "value": "played"
+            }
+          },
+          {
+            "field": "match.game_1_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_1_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 4
+            }
+          },
+          {
+            "field": "match.game_2_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_2_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 8
+            }
+          },
+          {
+            "field": "match.game_3_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_3_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 6
+            }
+          },
+          {
+            "field": "match.score_entered_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-18T19:10:00Z"
+            }
+          },
+          {
+            "field": "match.score_confirmed_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-19T12:00:00Z"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "match.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "match.player_one",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.alex"
+            }
+          },
+          {
+            "reference": "match.player_two",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.priya"
+            }
+          },
+          {
+            "reference": "match.score_entered_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.alex"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d6-7c2b-8fcb-5fcae5a44c4e",
+        "key": "demo_v_alex",
+        "entity": "match",
+        "fields": [
+          {
+            "field": "match.scheduled_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-07T18:30:00Z"
+            }
+          },
+          {
+            "field": "match.status",
+            "value": {
+              "kind": "literal",
+              "value": "scheduled"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "match.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "match.player_one",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.demo"
+            }
+          },
+          {
+            "reference": "match.player_two",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.alex"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f1a-12d6-715a-9457-d13240240e24",
+        "key": "jordan_v_maria",
+        "entity": "match",
+        "fields": [
+          {
+            "field": "match.status",
+            "value": {
+              "kind": "literal",
+              "value": "scheduled"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "match.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_2"
+            }
+          },
+          {
+            "reference": "match.player_one",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.jordan"
+            }
+          },
+          {
+            "reference": "match.player_two",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.maria"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22f34-4348-7134-9522-63d996360fbb",
+        "key": "demo_v_priya",
+        "entity": "match",
+        "fields": [
+          {
+            "field": "match.scheduled_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-26T19:00:00Z"
+            }
+          },
+          {
+            "field": "match.status",
+            "value": {
+              "kind": "literal",
+              "value": "awaiting_confirmation"
+            }
+          },
+          {
+            "field": "match.game_1_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 8
+            }
+          },
+          {
+            "field": "match.game_1_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_2_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_2_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 13
+            }
+          },
+          {
+            "field": "match.game_3_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.game_3_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 9
+            }
+          },
+          {
+            "field": "match.game_4_player_one",
+            "value": {
+              "kind": "literal",
+              "value": 6
+            }
+          },
+          {
+            "field": "match.game_4_player_two",
+            "value": {
+              "kind": "literal",
+              "value": 11
+            }
+          },
+          {
+            "field": "match.score_entered_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-26T20:05:00Z"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "match.box",
+            "value": {
+              "kind": "reference_record",
+              "record": "box.box_1"
+            }
+          },
+          {
+            "reference": "match.player_one",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.demo"
+            }
+          },
+          {
+            "reference": "match.player_two",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.priya"
+            }
+          },
+          {
+            "reference": "match.score_entered_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "player.priya"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
