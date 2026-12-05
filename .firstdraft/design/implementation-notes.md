@@ -183,6 +183,13 @@ Still open:
 - Defaults not yet confirmed by the owner: no approval step for Reschedule, either player can cancel, organisers
   can't correct scores, players level on points and game difference share a place.
 
+## Repository
+
+Private GitHub repository https://github.com/VarunS-22/Box-league (`origin`, branch `main`). On 2026-12-05 the owner
+chose to replace main's earlier starter-app history (commits 4edf0c6, c340d91) with this app: commit 0fe1893 is the
+exact First Draft Compilation, be23cc7 the hand-written behavior. Send later commits with `git push origin HEAD`.
+Pushes to main run the CI workflow, including the system specs this machine cannot run yet.
+
 ## First Draft defects
 
 - `rspec ./spec/requests/matches_spec.rb:6` — the generated Match index used Pagy keyset pagination over
