@@ -66,21 +66,28 @@ the original sample instead of updating your edited record.
 
 After setup and starting the app, open `/login` on your private development preview and use an initial demo login:
 
-- Email: `demo@example.com`; initial password: `password`.
+Every demo login uses the initial password `password`:
 
-- Email: `alex@example.com`; initial password: `password`.
+- `demo@example.com`: Demo Player, a club organiser in Box 1.
+- Box 1: `alex@example.com`, `priya@example.com`, `sam@example.com`, `ben@example.com`.
+- Box 2: `jordan@example.com`, `maria@example.com`, `tom@example.com`, `keiko@example.com`, `chloe@example.com`.
+- Box 3: `raj@example.com`, `hannah@example.com`, `luis@example.com`, `fatima@example.com`, `owen@example.com`.
 
-- Email: `priya@example.com`; initial password: `password`.
+The samples picture the club on Saturday 5 December 2026. The finished Sep–Oct league (best of 3) has two boxes in
+which every pair played. The current Nov–Dec league (best of 5) has three boxes of five, with played matches,
+scores waiting for confirmation, cancelled and overdue matches, matches booked for the coming week, and free times.
+A demo, signed in as Demo:
 
-- Email: `sam@example.com`; initial password: `password`.
+1. **Standings** shows Box 1's table, and switches to the other boxes. Under **Leagues**, open the Sep–Oct league's
+   Box 1 and choose Standings: three players finish on 7 points, and game difference separates them.
+2. **Matches**: Monday's match against Alex is upcoming; under Past, Priya's score waits for Demo to confirm.
+3. Open the match against Alex and choose **Reschedule**: it suggests other times both players are free.
+4. **My free times**: add Wed 9 Dec from 18:30 to 20:00. It overlaps Ben's free time, so the app books Demo v Ben
+   at 18:30.
+5. In a second browser, sign in as Alex to see Monday's match from the other side, or as Priya to see her score
+   waiting for Demo.
 
-- Email: `jordan@example.com`; initial password: `password`.
-
-- Email: `maria@example.com`; initial password: `password`.
-
-- Email: `tom@example.com`; initial password: `password`.
-
-- Email: `keiko@example.com`; initial password: `password`.
+The dates are fixed, so after those days the upcoming matches move to Past.
 
 These deliberately public credentials are for disposable local development Accounts only. Never reuse a real
 password. Demo Accounts match by email; reseeding reapplies their mutable sample values. Seeding preserves an

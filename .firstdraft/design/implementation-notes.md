@@ -158,6 +158,12 @@ list/detail/edit.
 Time zone (agreed 2026-12-05): the club is in Chicago. `config.time_zone = "Central Time (US & Canada)"`; times are
 entered and shown in US Central and stored in UTC. Sample times in `db/seeds/development.rb` are club-local.
 
+Demo data (added 2026-12-05 at the user's request): `db/seeds/development.rb` pictures the club on 5 Dec 2026 with
+15 players, the finished Sep–Oct league (two boxes of four, all played) and the Nov–Dec league (three boxes of
+five) in every match state. Free times are chosen so nothing is auto-booked until Demo adds Wed 9 Dec 18:30–20:00,
+which books Demo v Ben. README.md's Development samples section has the walkthrough. Dates are fixed, so the
+"upcoming" samples go stale after mid-December.
+
 ## Status after Compile (2026-12-05)
 
 Compiled into this folder (Compilation `01a24847-01a9-72d4-8561-c800462048d6`, review
