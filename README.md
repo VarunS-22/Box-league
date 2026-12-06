@@ -3,12 +3,15 @@
 Box League runs a squash box league for a local club. Members sign up, join one box in the current league, and
 enter the times they are free. The app pairs players in the same box who haven't played yet when their free times
 overlap by at least 45 minutes and books the match at the start of the overlap; players book the court themselves.
+Each player in a box has a page, opened from the box or the standings, with their free times and upcoming matches;
+another player in the box books a match with them there by picking a start time inside one of their free times.
 After playing, one player enters the score (best of 5 games by default, or best of 3 per league) and the opponent
 confirms or rejects it. Only confirmed matches count in each box's standings: 3 points for a win, 1 for a loss, then
 game difference. Club organisers set up leagues and boxes and can add a match by hand.
 
 First Draft generated the records, sign-in, permissions, and the league, box, free time, and match pages. The
-auto-matching (`app/services/match_maker.rb`), standings (`app/services/standings.rb`), score submission, the squash
+auto-matching and booking from a box player's page (`app/services/match_maker.rb`,
+`app/controllers/boxes/players_controller.rb`), standings (`app/services/standings.rb`), score submission, the squash
 scoring rule (`app/models/squash_score.rb`), rescheduling, and the live score status
 (`app/javascript/controllers/score_controller.js`) are written by hand. `.firstdraft/design/implementation-notes.md`
 records the agreed rules and examples.
@@ -84,7 +87,10 @@ A demo, signed in as Demo:
 3. Open the match against Alex and choose **Reschedule**: it suggests other times both players are free.
 4. **My free times**: add Wed 9 Dec from 18:30 to 20:00. It overlaps Ben's free time, so the app books Demo v Ben
    at 18:30.
-5. In a second browser, sign in as Alex to see Monday's match from the other side, or as Priya to see her score
+5. Open **Leagues** → the Nov–Dec league → Box 1 and click **Ben Carter**: his page shows his free times and
+   upcoming matches. Pick a start time in one of his free times and choose **Book match**. (If you did step 4, the
+   page shows your match with Ben instead.)
+6. In a second browser, sign in as Alex to see Monday's match from the other side, or as Priya to see her score
    waiting for Demo.
 
 The dates are fixed, so after those days the upcoming matches move to Past.
@@ -234,3 +240,5 @@ and its button, the `match.squash_score` rule, and the three scored sample match
   `spec/system/matches_spec.rb` (score form and Reschedule) and `spec/system/availabilities_spec.rb` (free time forms
   and booking), need Chrome, whose shared libraries are not installed here yet. Run `bundle exec rspec spec/system`
   once they are, and fix what fails.
+- **Box player page in a browser**: request, policy and service specs cover the page and booking; it has no system
+  spec yet, and its layout hasn't been checked in a real browser at narrow and desktop widths.

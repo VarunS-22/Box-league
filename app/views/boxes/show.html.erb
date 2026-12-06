@@ -10,6 +10,9 @@
     <section class="card scaffold-card" aria-labelledby="memberships-collection">
       <header>
         <h2 id="memberships-collection"><%= Box.human_attribute_name(:memberships) %></h2>
+        <% if @can_view_schedules && @memberships.any? %>
+          <p class="text-sm text-muted-foreground"><%= t(".players_hint") %></p>
+        <% end %>
         <div class="content-actions">
           <% if @own_membership %>
             <%= button_to t(".leave"), membership_path(@own_membership), method: :delete, class: "btn", data: {variant: "outline"} %>
@@ -21,8 +24,10 @@
       <section class="record-list-body">
         <% if @memberships.any? %>
           <ul class="item-group record-list" aria-label="<%= Box.human_attribute_name(:memberships) %>">
-            <%= render partial: "memberships/list_item", collection: @memberships, as: :membership,
-              locals: {heading_tag: :h3, dom_prefix: dom_id(@box, :memberships)} %>
+            <% @memberships.each do |membership| %>
+              <%= render "memberships/list_item", membership:, heading_tag: :h3, dom_prefix: dom_id(@box, :memberships),
+                link: (box_player_path(@box, membership.player_id) if @can_view_schedules) %>
+            <% end %>
             <% if @memberships_pagy.next %>
               <li>
                 <%= link_to box_memberships_path(@box), class: "item record-list-item" do %>

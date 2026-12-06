@@ -7,6 +7,7 @@ class Boxes::MembershipsController < ApplicationController
 
   def index
     @pagy, @memberships = pagy(:offset, @box.memberships.order(:id).preload(:player), limit: PAGE_LIMIT)
+    @can_view_schedules = authorized_scope(@box.memberships, type: :active_record_relation, as: :view_schedule, with: MembershipPolicy).exists?
     new_membership = @box.memberships.build
     new_membership.player = current_account
     @can_create_memberships = allowed_to?(:manage?, new_membership, with: MembershipPolicy)

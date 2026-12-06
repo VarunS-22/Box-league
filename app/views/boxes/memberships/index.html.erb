@@ -20,8 +20,10 @@
     <section class="record-list-body">
       <% if @memberships.load.any? %>
         <ul class="item-group record-list" aria-label="<%= Box.human_attribute_name(:memberships) %>">
-          <%= render partial: "memberships/list_item", collection: @memberships, as: :membership,
-            locals: {heading_tag: :h2, dom_prefix: dom_id(@box, :memberships)} %>
+          <% @memberships.each do |membership| %>
+            <%= render "memberships/list_item", membership:, heading_tag: :h2, dom_prefix: dom_id(@box, :memberships),
+              link: (box_player_path(@box, membership.player_id) if @can_view_schedules) %>
+          <% end %>
         </ul>
         <%= render "shared/pagination", pagy: @pagy %>
       <% elsif @pagy.count.positive? %>

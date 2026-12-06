@@ -24,6 +24,10 @@ Rails.application.routes.draw do
   resources :boxes, only: %i[show edit update destroy] do
     resources :memberships, only: %i[index create], module: :boxes
     resources :matches, only: %i[index new create], module: :boxes
+    # A box player's free times and upcoming matches; Book a match with them from their free times.
+    resources :players, only: %i[show], module: :boxes do
+      post :book, on: :member
+    end
   end
   resources :memberships, only: %i[destroy]
   resources :availabilities, only: %i[index show new create edit update destroy]

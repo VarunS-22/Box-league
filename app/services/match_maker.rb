@@ -54,7 +54,70 @@ class MatchMaker
 
   Suggestion = Struct.new(:starts_at, :free_from, :free_until)
 
+  # One of a box player's free times, for their page. With a booker: the start times at which the booker could play
+  # them inside it, and the parts of it the booker is free too.
+  FreeTime = Struct.new(:availability, :start_times, :both_free) do
+    # The first start time inside a stretch when both players are free, otherwise the first start time.
+    def default_start
+      start_times.find { |time| both_free.any? { |from, till| time >= from && time + MATCH_LENGTH <= till } } ||
+        start_times.first
+    end
+  end
+
+  def free_times_of(player, booker: nil)
+    slots[player.id].map do |slot|
+      next FreeTime.new(availability: slot, start_times: [], both_free: []) unless booker
+
+      both_free = slots[booker.id].filter_map do |mine|
+        from = [mine.starts_at, slot.starts_at].max
+        till = [mine.ends_at, slot.ends_at].min
+        [from, till] if till > from
+      end
+      FreeTime.new(availability: slot, start_times: start_times_in(slot, booker, player), both_free:)
+    end
+  end
+
+  Booking = Struct.new(:match, :problem)
+
+  # Books `player` against `opponent` at `starts_at`, which must leave a whole match inside one of the opponent's free
+  # times, while neither player has another match then. The pair must not have a match already (a Cancelled one does
+  # not count). Returns a Booking with the new match, or with a problem: :not_in_box, :same_player,
+  # :already_matched, :league_over, :no_time, :past, :outside_league, :not_free or :clash.
+  def book(player, opponent, starts_at)
+    @box.with_lock do
+      @players = @paired = @slots = @busy = nil
+      problem = booking_problem(player, opponent, starts_at)
+      next Booking.new(match: nil, problem:) if problem
+
+      Booking.new(match: @box.matches.create!(player_one: player, player_two: opponent, scheduled_at: starts_at), problem: nil)
+    end
+  end
+
   private
+
+  def booking_problem(player, opponent, starts_at)
+    return :not_in_box unless [player, opponent].all? { |someone| players.include?(someone) }
+    return :same_player if player == opponent
+    return :already_matched if paired.include?(pair_key(player, opponent))
+    return :league_over if @box.league.ends_on < @now.to_date
+    return :no_time if starts_at.nil?
+    return :past if starts_at < @now
+    return :outside_league unless starts_at.between?(league_start, league_end)
+    return :not_free unless slots[opponent.id].any? { |slot| starts_at >= slot.starts_at && starts_at + MATCH_LENGTH <= slot.ends_at }
+    :clash if conflict?(starts_at, player, opponent)
+  end
+
+  # Start times ROUND_TO apart inside a free time, leaving a whole match before it ends, at which none of `players`
+  # has another match.
+  def start_times_in(slot, *players)
+    times = []
+    start = round_up([slot.starts_at, @now, league_start].max)
+    while start + MATCH_LENGTH <= slot.ends_at && start <= league_end
+      times << start unless conflict?(start, *players)
+      start += ROUND_TO
+    end
+    times
+  end
 
   # The earliest bookable time for any pair still to play, or nil.
   def next_pairing
@@ -93,6 +156,8 @@ class MatchMaker
     seconds = ROUND_TO.to_i
     Time.zone.at((time.to_f / seconds).ceil * seconds)
   end
+
+  def league_start = @box.league.starts_on.beginning_of_day
 
   def league_end = @box.league.ends_on.end_of_day
 

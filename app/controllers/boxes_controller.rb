@@ -10,6 +10,7 @@ class BoxesController < ApplicationController
     @can_read_memberships = allowed_to?(:use_app?, current_account, with: PlayerPolicy)
     if @can_read_memberships
       @memberships_pagy, @memberships = pagy(:countless, @box.memberships.order(:id).preload(:player), page: 1, limit: 5)
+      @can_view_schedules = authorized_scope(@box.memberships, type: :active_record_relation, as: :view_schedule, with: MembershipPolicy).exists?
     end
 
     @can_read_matches = allowed_to?(:use_app?, current_account, with: PlayerPolicy)

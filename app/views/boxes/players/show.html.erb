@@ -1,0 +1,116 @@
+<% content_for :title, t(".title", player: @player.name, box: @box.name) %>
+<% length = MatchMaker::MATCH_LENGTH.in_minutes.to_i %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <div class="page-head">
+    <div>
+      <%= render "shared/ui/page_heading", title: @you ? t(".you", name: @player.name) : @player.name,
+        eyebrow: t(".eyebrow", league: @box.league.name, box: @box.name), hide_in_native: true %>
+      <% if @standing %>
+        <p class="text-muted-foreground">
+          <%= t(".standing", place: @standing.place.ordinalize, count: @standing.points, played: @standing.played) %>
+          <%= link_to t(".standings"), standings_path(box_id: @box.id), class: "text-link" %>
+        </p>
+      <% end %>
+    </div>
+    <div class="content-actions">
+      <%= render "shared/ui/back", url: box_path(@box), label: @box.name %>
+    </div>
+  </div>
+
+  <% if @in_box && !@you %>
+    <section id="pair-match" class="card scaffold-card" aria-labelledby="pair-match-heading">
+      <header>
+        <h2 id="pair-match-heading"><%= t(".your_match", name: @player.name) %></h2>
+        <% if @match.nil? %>
+          <p class="text-muted-foreground">
+            <%= @can_book ? t(".not_played", name: @player.name, minutes: length) : t(".league_over") %>
+          </p>
+        <% end %>
+      </header>
+      <% if @match %>
+        <section class="record-list-body">
+          <ul class="item-group record-list" aria-label="<%= t(".your_match", name: @player.name) %>">
+            <%= render partial: "matches/list_item", locals: {match: @match, dom_prefix: :pair} %>
+          </ul>
+        </section>
+        <% if allowed_to?(:update?, @match, with: MatchPolicy) %>
+          <footer class="content-actions">
+            <%= link_to t(".reschedule"), reschedule_match_path(@match), class: "btn", data: {variant: "outline"} %>
+          </footer>
+        <% end %>
+      <% end %>
+    </section>
+  <% end %>
+
+  <section id="free-times" class="card scaffold-card" aria-labelledby="free-times-heading">
+    <header>
+      <h2 id="free-times-heading"><%= @you ? t(".your_free_times") : t(".free_times", name: @player.name) %></h2>
+      <% if @you %>
+        <div class="content-actions">
+          <%= link_to t(".add_free_time"), new_availability_path, class: "btn", data: {size: "sm"} %>
+        </div>
+      <% end %>
+    </header>
+    <section class="record-list-body">
+      <% if @free_times.any? %>
+        <ul class="item-group record-list" aria-label="<%= @you ? t(".your_free_times") : t(".free_times", name: @player.name) %>">
+          <% @free_times.each do |free_time| %>
+            <% slot = free_time.availability %>
+            <li id="<%= dom_id(slot, :free_time) %>" class="@container">
+              <div class="item record-list-item free-time">
+                <section>
+                  <h3 class="record-list-title">
+                    <%= t(".slot", from: l(slot.starts_at, format: :match), until: l(slot.ends_at, format: :time_only)) %>
+                  </h3>
+                  <% free_time.both_free.each do |from, till| %>
+                    <p class="text-sm text-muted-foreground"><%= t(".both_free", from: l(from, format: :time_only), until: l(till, format: :time_only)) %></p>
+                  <% end %>
+                  <% if @can_book && free_time.start_times.empty? %>
+                    <p class="text-sm text-muted-foreground"><%= t(".no_start", minutes: length) %></p>
+                  <% end %>
+                </section>
+                <% if @can_book && free_time.start_times.any? %>
+                  <%= form_with url: book_box_player_path(@box, @player), method: :post, class: "content-actions flex-nowrap" do |form| %>
+                    <% field_id = dom_id(slot, :starts_at) %>
+                    <label class="label" for="<%= field_id %>">
+                      <%= t(".start") %><span class="sr-only"> <%= t(".on_day", day: l(slot.starts_at, format: :day)) %></span>
+                    </label>
+                    <%= form.select :starts_at,
+                      free_time.start_times.map { |time| [l(time, format: :time_only), time.iso8601] },
+                      {selected: free_time.default_start.iso8601}, id: field_id, class: "select w-auto" %>
+                    <%= form.button t(".book"), class: "btn", data: {size: "sm"}, name: nil %>
+                  <% end %>
+                <% end %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <%= render "shared/ui/empty_state",
+          title: @you ? t(".no_free_times_you") : t(".no_free_times", name: @player.name),
+          action_label: (t(".add_free_time") if @you), action_path: (new_availability_path if @you) %>
+      <% end %>
+    </section>
+    <% if @can_book %>
+      <footer>
+        <p class="text-sm text-muted-foreground"><%= t(".booking_note", minutes: length, name: @player.name) %></p>
+      </footer>
+    <% end %>
+  </section>
+
+  <section id="schedule" class="card scaffold-card" aria-labelledby="schedule-heading">
+    <header>
+      <h2 id="schedule-heading"><%= @you ? t(".your_schedule") : t(".schedule", name: @player.name) %></h2>
+    </header>
+    <section class="record-list-body">
+      <% if @schedule.any? %>
+        <ul class="item-group record-list" aria-label="<%= @you ? t(".your_schedule") : t(".schedule", name: @player.name) %>">
+          <%= render partial: "matches/list_item", collection: @schedule, as: :match, locals: {dom_prefix: :schedule} %>
+        </ul>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".no_schedule") %>
+      <% end %>
+    </section>
+  </section>
+</section>

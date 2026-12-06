@@ -51,6 +51,7 @@ en:
     formats:
       time_only: "%H:%M"
       match: "%a %-d %b · %H:%M"
+      day: "%a %-d %b"
   matches:
     reschedule:
       title: Reschedule
@@ -65,3 +66,43 @@ en:
       other_time: Another time
       save: Save new time
       back: Back
+  boxes:
+    players:
+      show:
+        title: "%{player} – %{box}"
+        eyebrow: "%{league} · %{box}"
+        you: "%{name} (you)"
+        standing:
+          one: "%{place} in the box · 1 point from %{played} played."
+          other: "%{place} in the box · %{count} points from %{played} played."
+        standings: Standings
+        your_match: Your match with %{name}
+        not_played: "You haven't got a match with %{name} yet. Pick a start time in one of their free times below to book %{minutes} minutes together."
+        league_over: This league has ended, so no more matches can be booked.
+        reschedule: Reschedule
+        free_times: "%{name}'s free times"
+        your_free_times: Your free times
+        add_free_time: Add free time
+        slot: "%{from}–%{until}"
+        both_free: "You're free too: %{from}–%{until}"
+        no_start: "No %{minutes}-minute start left in this time: you or they already have a match then."
+        start: Start
+        on_day: on %{day}
+        book: Book match
+        booking_note: "A match lasts %{minutes} minutes. Booking adds it to both your matches straight away, because %{name} said they're free then. Players book the court themselves."
+        no_free_times: "%{name} hasn't added any free times yet."
+        no_free_times_you: You haven't added any free times yet.
+        schedule: "%{name}'s upcoming matches"
+        your_schedule: Your upcoming matches
+        no_schedule: No upcoming matches.
+      book:
+        success: "Match booked with %{opponent} for %{time}."
+        not_in_box: You can only book matches with players in your box.
+        same_player: You can't book a match with yourself.
+        already_matched: "You already have a match with %{opponent} in this box. Reschedule it from the match page instead."
+        league_over: This league has ended, so no more matches can be booked.
+        no_time: Pick a start time.
+        past: That time has already gone by. Pick another start time.
+        outside_league: That time is outside this league's dates.
+        not_free: "%{opponent} isn't free for a whole match at that time. Pick a start time in one of their free times."
+        clash: You or %{opponent} already have a match at that time. Pick another start time.

@@ -400,3 +400,11 @@ body[data-hotwire-native-app="true"] .app-toaster [data-sonner-toast] [data-clos
 .score {
   font-variant-numeric: tabular-nums;
 }
+.record-list-item.free-time {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.record-list-item.free-time form .label {
+  margin: 0;
+}

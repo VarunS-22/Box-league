@@ -143,6 +143,7 @@ en:
       title: "%{descriptor}"
       standings: Standings
       join: Join this box
+      players_hint: Open a player to see their free times and upcoming matches, and book a match with them.
       leave: Leave box
       collections:
         empty: No %{collection} yet.

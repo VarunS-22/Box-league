@@ -87,6 +87,8 @@ class Match < ApplicationRecord
   scope :past, ->(now = Time.current) {
     where.not(status: "scheduled").or(where(status: "scheduled").where(arel_table[:scheduled_at].lt(now)))
   }
+  scope :involving, ->(player) { where(player_one: player).or(where(player_two: player)) }
+  scope :between, ->(one, two) { where(player_one: one, player_two: two).or(where(player_one: two, player_two: one)) }
   scope :most_recent_first, -> { order(arel_table[:scheduled_at].desc.nulls_last, arel_table[:id].desc) }
 
   validates :game_1_player_one, numericality: {only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 2147483647}, allow_nil: true

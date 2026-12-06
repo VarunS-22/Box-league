@@ -40,7 +40,10 @@
               <% me = row.player == current_account %>
               <tr class="<%= "me" if me %>">
                 <td><%= row.place %></td>
-                <td><%= me ? t(".you", name: row.player.name) : row.player.name %></td>
+                <td>
+                  <% name = me ? t(".you", name: row.player.name) : row.player.name %>
+                  <%= @can_view_schedules ? link_to(name, box_player_path(@box, row.player), class: "text-link") : name %>
+                </td>
                 <td class="num"><%= row.played %></td>
                 <td class="num"><%= row.won %></td>
                 <td class="num"><%= row.lost %></td>

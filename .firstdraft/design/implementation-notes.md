@@ -164,6 +164,19 @@ five) in every match state. Free times are chosen so nothing is auto-booked unti
 which books Demo v Ben. README.md's Development samples section has the walkthrough. Dates are fixed, so the
 "upcoming" samples go stale after mid-December.
 
+Box player page (agreed 2026-12-06, user's request): `/boxes/:box_id/players/:id` shows a box player's upcoming
+free times and upcoming matches (in any box), with their place and points. Player names on the box page, the box's
+player list and the standings link there. Decisions taken by default, open to change:
+- Players in the same box and organisers can see the page; nobody else (a free time is personal).
+- Only another player in the same box can book, while the league runs. Organisers outside the box see the page
+  without booking (they still have Add match).
+- A booking starts on a quarter hour and leaves a whole 45-minute match inside one of the opponent's free times;
+  the booker needs no free time of their own. Neither player may have another match then, in any box.
+- No approval step: the opponent's free time is their consent, as with auto-booking.
+- One match per pair (a Cancelled match doesn't count); with a match already, the page shows it with Reschedule.
+- Times outside the opponent's free times can't be booked here.
+Code: `MatchMaker#free_times_of` and `#book`, `Boxes::PlayersController`, `MembershipPolicy#view_schedule?`/`#book?`.
+
 ## Status after Compile (2026-12-05)
 
 Compiled into this folder (Compilation `01a24847-01a9-72d4-8561-c800462048d6`, review

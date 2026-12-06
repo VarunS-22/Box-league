@@ -1,9 +1,13 @@
-<%# locals: (membership:, heading_tag: :h2, dom_prefix: :list) %>
+<%# locals: (membership:, heading_tag: :h2, dom_prefix: :list, link: nil) %>
 <li id="<%= dom_id(membership, dom_prefix) %>" class="@container">
   <div class="item record-list-item">
     <section>
       <%= content_tag heading_tag, class: "record-list-title" do %>
-        <%= membership.player.name %>
+        <% if link %>
+          <%= link_to membership.player.name, link, class: "record-link" %>
+        <% else %>
+          <%= membership.player.name %>
+        <% end %>
       <% end %>
     </section>
   </div>

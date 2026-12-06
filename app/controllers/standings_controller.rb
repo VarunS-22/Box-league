@@ -12,6 +12,7 @@ class StandingsController < ApplicationController
     @boxes = @league.boxes.order(:name)
     @own_box_id = current_account.memberships.where(box: @boxes).pick(:box_id)
     @standings = Standings.new(@box)
+    @can_view_schedules = authorized_scope(@box.memberships, type: :active_record_relation, as: :view_schedule, with: MembershipPolicy).exists?
     @waiting = @box.matches.where(status: "awaiting_confirmation").preload(:player_one, :player_two)
   end
 
